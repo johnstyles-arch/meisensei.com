@@ -1,0 +1,2853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mei Sensai — Fun Japanese Lessons</title>
+<link rel="manifest" href="assets/manifest.webmanifest" />
+<meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0E1830" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Mei Sensai" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yuji+Syuku&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --known-bg:#EDF5E4;
+    --known-line:#A9C795;
+    --bg:#FFF8EC;
+    --paper:#FFFDF7;
+    --paper-2:#FFF3DC;
+    --ink:#2E2A26;
+    --ink-soft:#5C554D;
+    --navy:#173A6D;
+    --navy-deep:#10294E;
+    --pink:#D95F7E;
+    --pink-soft:#FBE3E9;
+    --verm:#C0392B;
+    --verm-soft:#F9E3DE;
+    --sky:#5B93C4;
+    --gold:#D98E1F;
+    --line:#EBDCC2;
+    --card-shadow:0 2px 6px rgba(23,58,109,.08),0 14px 30px rgba(23,58,109,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --known-bg:#1E3320;
+      --known-line:#3E5C3A;
+      --bg:#0E1830;
+      --paper:#16233F;
+      --paper-2:#1B2B4C;
+      --ink:#F3ECDD;
+      --ink-soft:#C4BBA6;
+      --navy:#A9C6EE;
+      --navy-deep:#D7E5F9;
+      --pink:#F093AC;
+      --pink-soft:#33203A;
+      --verm:#F08A76;
+      --verm-soft:#3A2430;
+      --sky:#8FB9E2;
+      --gold:#F0B95C;
+      --line:#2A3C60;
+      --card-shadow:0 2px 6px rgba(0,0,0,.35),0 14px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand,.btn{font-family:"Kaushan Script","Yuji Syuku","M PLUS Rounded 1c","Nunito",sans-serif;letter-spacing:.01em}
+  .brush{font-family:"Yuji Syuku","Kaushan Script",serif}
+  img{display:block;max-width:100%}
+  a{color:var(--navy)}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+
+  /* ---------- top bar: plain brand text only (buttons live under the hero) ---------- */
+  .nav{
+    position:relative;z-index:50;
+    background:transparent;
+    border-bottom:none;
+  }
+  /* header buttons are only for non-home pages; on Home nothing button-like sits above the visual */
+  body[data-current="home"] .nav .nav-links{display:none}
+  /* on Home the big brush title already says the name — hide the small header brand so it shows once */
+  body[data-current="home"] .brand{display:none}
+  body[data-current="home"] .nav-in{padding-top:0;padding-bottom:0}
+  body:not([data-current="home"]) .nav{
+    position:sticky;top:0;
+    background:color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{
+    max-width:1140px;margin:0 auto;padding:14px 18px 6px;
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  body:not([data-current="home"]) .nav-in{padding-bottom:14px}
+  .brand{text-decoration:none;color:var(--navy);font-weight:400;font-size:1.35rem;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+  .hanko{
+    background:var(--verm);color:#FFF8EC;font-size:.95rem;line-height:1;
+    width:30px;height:30px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;
+    transform:rotate(-3deg);flex:none;font-weight:700;
+  }
+  /* BIG page buttons — one per page */
+  .nav-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .nav-links button, .home-buttons button{
+    appearance:none;cursor:pointer;
+    font-family:"Kaushan Script","Yuji Syuku","M PLUS Rounded 1c","Nunito",sans-serif;
+    text-decoration:none;color:var(--navy);font-weight:800;font-size:1.05rem;
+    padding:12px 22px;min-height:52px;border-radius:999px;white-space:nowrap;
+    background:var(--paper);border:2px solid var(--line);
+    box-shadow:0 2px 5px rgba(23,58,109,.09);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .nav-links button:hover, .home-buttons button:hover{border-color:var(--pink);color:var(--pink)}
+  .nav-links button.active, .home-buttons button.active{background:var(--verm);border-color:var(--verm);color:#FFF8EC}
+  @media (prefers-color-scheme: dark){ .nav-links button.active, .home-buttons button.active{color:#0E1830} }
+  /* big page buttons directly UNDER the hero visual (Home) */
+  .home-buttons{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    width:min(860px,100%);margin-top:2px;padding:0 4px;
+  }
+  .home-buttons button{
+    text-decoration:none;color:var(--navy);font-weight:400;font-size:1.15rem;
+    padding:12px 22px;min-height:52px;border-radius:999px;white-space:nowrap;
+    background:var(--paper);border:2px solid var(--line);
+    box-shadow:0 2px 5px rgba(23,58,109,.09);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  @media (max-width:640px){
+    .home-buttons{gap:8px}
+    .home-buttons button{padding:10px 18px;font-size:1.05rem;min-height:48px}
+  }
+  @media (max-width:640px){
+    .nav-links{gap:8px}
+    .nav-links button{padding:10px 18px;font-size:1rem;min-height:48px}
+  }
+
+  main{max-width:1140px;margin:0 auto;padding:0 18px 30px}
+  /* ---------- separate pages ---------- */
+  .page{display:none;padding-top:30px}
+  .page.active{display:block}
+
+  /* ---------- home: vertically centre the whole content block in the viewport ---------- */
+  /* The block (title, teacher, headline, buttons, Add to Home Screen pill) is centred
+     in the space between the top wave strip and the footer, so the empty space
+     above and below it is balanced instead of all sitting underneath. */
+  body[data-current="home"]{
+    display:flex;flex-direction:column;
+    min-height:100vh;min-height:100dvh;
+  }
+  body[data-current="home"] header,
+  body[data-current="home"] footer{flex:none;width:100%}
+  body[data-current="home"] footer{margin-top:0}
+  body[data-current="home"] main{
+    flex:1 0 auto;display:flex;flex-direction:column;width:100%;
+  }
+  body[data-current="home"] #page-home{position:relative}
+  body[data-current="home"] #page-home.active{
+    flex:1;display:flex;flex-direction:column;justify-content:center;
+    /* top padding clears the wave strip pinned to the top edge (see ::before below) */
+    padding-top:34px;padding-bottom:10px;
+  }
+  /* keep the wave as a strip on the very top edge, out of the centred flow */
+  body[data-current="home"] #page-home::before{
+    position:absolute;top:0;left:-18px;right:-18px;height:24px;margin:0;
+  }
+
+  /* ---------- site title (home): small anime Mei centred under the title, above the headline ---------- */
+  .site-title{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    margin:10px 0 4px;text-align:center;
+  }
+  .site-title .title-art{
+    width:210px;height:auto;flex:none;
+    /* true cutout: the PNG's background is transparent, so the drawing floats on the page with no rectangle at all */
+  }
+  .site-title h1{
+    margin:0;color:var(--navy);font-weight:400;line-height:1.05;
+    font-family:"Kaushan Script","Yuji Syuku","M PLUS Rounded 1c",sans-serif;
+    font-size:clamp(3.4rem,10vw,5.4rem);letter-spacing:.01em;
+    display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;
+  }
+  .site-title h1 .hanko{width:52px;height:52px;font-size:1.7rem;border-radius:10px;font-family:"Yuji Syuku",serif}
+  .site-title h1 .accent{color:var(--verm)}
+  .site-title .headline{
+    margin:8px 0 0;font-weight:400;letter-spacing:.01em;line-height:1.14;
+    font-family:"Kaushan Script","Yuji Syuku","M PLUS Rounded 1c",sans-serif;
+    color:var(--navy);font-size:clamp(1.95rem,4.8vw,2.75rem);
+  }
+  .site-title .headline .accent{color:var(--verm)}
+  @media (max-width:640px){
+    /* phone: title on top, teacher centred underneath it, headline below */
+    .site-title{gap:6px}
+    .site-title h1{
+      justify-content:center;flex-wrap:nowrap;gap:9px;
+      font-size:clamp(2.2rem,10.5vw,2.9rem);
+    }
+    .site-title h1 .hanko{width:38px;height:38px;font-size:1.25rem;border-radius:8px}
+    .site-title .headline{
+      text-align:center;margin-top:2px;
+      font-size:clamp(1.5rem,7.4vw,2rem);
+    }
+    .site-title .title-art{width:150px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    gap:20px;padding:14px 0 8px;position:relative;
+  }
+  .hero>*{position:relative}
+  /* seigaiha wave border at the very top edge of the home page only */
+  #page-home::before{
+    content:"";display:block;height:24px;pointer-events:none;
+    margin-left:-18px;margin-right:-18px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23D95F7E' stroke-opacity='.3' stroke-width='1.4'%3E%3Cpath d='M0 28a14 14 0 0 1 28 0a14 14 0 0 1 28 0'/%3E%3Cpath d='M-14 14a14 14 0 0 1 28 0a14 14 0 0 1 28 0a14 14 0 0 1 28 0'/%3E%3Cpath d='M7 28a7 7 0 0 1 14 0M35 28a7 7 0 0 1 14 0M-7 14a7 7 0 0 1 14 0M21 14a7 7 0 0 1 14 0M49 14a7 7 0 0 1 14 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat-x;background-position:top center;background-size:56px 28px;
+  }
+  #page-home::before{margin-top:-18px;margin-bottom:4px}
+  /* vertical Japanese accent beside the banner */
+  .hero-jp{
+    writing-mode:vertical-rl;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
+    color:var(--verm);opacity:.5;letter-spacing:.42em;font-size:1.25rem;
+    position:absolute;top:52px;right:max(2px,4vw);user-select:none;
+  }
+  @media (max-width:640px){ .hero-jp{display:none} }
+  .hero-text{max-width:38rem;display:flex;flex-direction:column;align-items:center}
+  .hero h2{
+    font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.14;color:var(--navy);
+    margin:0 0 10px;font-weight:800;letter-spacing:-.01em;
+  }
+  .hero h2 .accent{color:var(--verm)}
+  .hero p.lede{font-size:1.08rem;color:var(--ink-soft);margin:0 0 6px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:0;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;
+    padding:14px 26px;border-radius:999px;font-size:1.05rem;border:2px solid var(--navy);min-height:56px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-solid{background:var(--navy);color:#FFF8EC}
+  .btn-ghost{background:transparent;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .btn-solid{color:#0E1830} }
+  .btn svg{width:20px;height:20px;flex:none}
+  @media (max-width:820px){
+    .hero{gap:18px;padding-top:8px}
+  }
+
+  /* ---------- mobile add-to-home-screen banner (phones only) ---------- */
+  .app-banner{display:none}
+  @media (max-width:820px){
+    .app-banner{display:flex;flex-direction:column;align-items:center;margin:6px auto 0}
+    .app-pill{
+      appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+      padding:3px 10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;
+      box-shadow:0 1px 2px rgba(23,58,109,.05);
+      font-family:"Kaushan Script","Yuji Syuku","M PLUS Rounded 1c","Nunito",sans-serif;font-weight:400;
+      font-size:.72rem;color:var(--navy);letter-spacing:.01em;line-height:1.3;white-space:nowrap;
+    }
+    .app-pill svg{width:10px;height:10px;flex:none}
+    .app-pill .chev{margin-left:2px;font-size:.62rem;line-height:1;color:var(--ink-soft)}
+    .app-pill[aria-expanded="true"] .chev{transform:rotate(180deg)}
+    .app-banner .steps{
+      margin-top:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+      box-shadow:0 1px 2px rgba(23,58,109,.05);
+      padding:8px 12px;display:grid;gap:3px;max-width:290px;text-align:left;
+    }
+    .app-banner .steps[hidden]{display:none}
+    .app-banner .steps p{margin:0;font-family:"Kaushan Script","Yuji Syuku","M PLUS Rounded 1c","Nunito",sans-serif;font-size:.78rem;line-height:1.4;color:var(--ink-soft);letter-spacing:.01em}
+    .app-banner .steps b{color:var(--navy);font-weight:400}
+  }
+
+  /* ---------- section heads ---------- */
+  .sec-head{max-width:44rem;margin-bottom:24px}
+  .sec-head h2{font-size:clamp(1.6rem,3.6vw,2.2rem);color:var(--navy);margin:0 0 8px;font-weight:800;line-height:1.2}
+  .sec-head p{margin:0;color:var(--ink-soft)}
+  .sec-head .rule{width:64px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--verm));margin-bottom:14px}
+
+  /* ---------- tabs & grids ---------- */
+  .tabs{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;margin-bottom:22px}
+  .tabs button{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    font-family:"Kaushan Script","Yuji Syuku","M PLUS Rounded 1c",sans-serif;font-weight:400;font-size:1.15rem;color:var(--ink-soft);
+    padding:12px 26px;border-radius:999px;min-height:50px;
+  }
+  .tabs button[aria-selected="true"]{background:var(--navy);color:#FFF8EC}
+  @media (prefers-color-scheme: dark){ .tabs button[aria-selected="true"]{color:#0E1830} }
+  .grid{display:grid;gap:16px}
+  .grid-kana{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .grid-fun{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  .grid-kanji{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--card-shadow);text-align:left;padding:0;cursor:pointer;
+    font:inherit;color:inherit;width:100%;
+  }
+  .card img{width:100%;object-fit:cover;background:var(--paper-2)}
+  .grid-kana .card img{aspect-ratio:16/9}
+  .grid-fun{align-items:start}
+  .grid-fun .card img{height:auto;object-fit:contain}
+  .grid-kanji .card img{aspect-ratio:3/2}
+  .card .cap{padding:12px 16px 14px;display:flex;align-items:baseline;gap:10px}
+  .card .num{
+    font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;color:#fff;background:var(--pink);
+    border-radius:999px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:.9rem;padding:0 8px;flex:none;align-self:center;
+  }
+  .card .cap .t{font-weight:400;color:var(--navy);font-family:"Kaushan Script","Yuji Syuku","M PLUS Rounded 1c",sans-serif;font-size:1.08rem}
+  .card .cap .s{display:block;font-weight:600;color:var(--ink-soft);font-size:.88rem;font-family:"Nunito",sans-serif}
+  .hidden{display:none !important}
+
+  /* search */
+  .search-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+  .search{
+    flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--paper);
+    border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;
+  }
+  .search:focus-within{border-color:var(--sky)}
+  .search svg{width:18px;height:18px;flex:none;color:var(--ink-soft)}
+  .search input{border:0;background:transparent;font:inherit;font-size:1rem;color:var(--ink);width:100%;outline:none}
+  .count-note{color:var(--ink-soft);font-weight:700;font-size:.92rem}
+  .no-results{color:var(--ink-soft);font-weight:700;padding:18px 4px}
+
+  /* ---------- kanji readings ---------- */
+  .kanji-glyph{font-size:1.5rem;line-height:1}
+
+  /* ---------- photos ---------- */
+  .photo-feature{border-radius:26px;overflow:hidden;box-shadow:var(--card-shadow);border:6px solid var(--paper);margin:0 auto 16px;position:relative;cursor:pointer;padding:0;background:none;width:100%;max-width:520px;display:block}
+  .photo-feature img{width:100%;aspect-ratio:2/3;object-fit:cover}
+  .photo-feature .tag,.photo-card .tag{
+    position:absolute;left:0;right:0;bottom:0;color:#FFF8EC;
+    background:linear-gradient(to top,rgba(16,41,78,.8) 0%,rgba(16,41,78,.45) 55%,rgba(16,41,78,0) 100%);
+    padding:38px 16px 12px;font-weight:800;font-size:.9rem;
+    line-height:1.35;text-align:left;text-shadow:0 1px 3px rgba(10,25,50,.45);
+  }
+  .grid-photos{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .photo-card{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--card-shadow);cursor:pointer;border:0;padding:0;background:none;width:100%}
+  .photo-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .photo-card .tag{position:absolute}
+  @media (max-width:600px){ .photo-feature{max-width:100%} }
+
+  /* ---------- ask + app + about ---------- */
+  .ask-band{
+    display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;
+    background:var(--paper);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--card-shadow);padding:26px;
+  }
+  .ask-band img{border-radius:16px;width:100%;height:auto;cursor:pointer}
+  .ask-band h3{margin:0 0 8px;color:var(--navy);font-size:1.45rem;font-weight:800}
+  .ask-band p{margin:0 0 18px;color:var(--ink-soft)}
+  /* Ask Mei buttons: all four exactly the same size and style */
+  #page-ask .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #page-ask .btn-row .btn{width:100%;min-width:0}
+  @media (max-width:480px){ #page-ask .btn-row{grid-template-columns:1fr} }
+  @media (max-width:820px){ .ask-band{grid-template-columns:1fr;padding:20px} }
+  .about-wrap{display:grid;grid-template-columns:220px 1fr;gap:30px;align-items:start}
+  .about-wrap>img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:6px solid var(--paper);box-shadow:var(--card-shadow)}
+  .about-wrap p{font-size:1.12rem;margin:0 0 20px;max-width:36rem}
+  .about-wrap .schedule{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink-soft);font-weight:600}
+  .about-wrap .schedule b{color:var(--navy)}
+  @media (max-width:640px){ .about-wrap{grid-template-columns:1fr} .about-wrap>img{margin:0 auto} }
+
+  /* ---------- footer with equal-size social links ---------- */
+  footer{
+    border-top:1px solid var(--line);margin-top:56px;padding:30px 18px 42px;
+    text-align:center;color:var(--ink-soft);font-size:.92rem;
+  }
+  .social-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:14px;
+    max-width:640px;margin:0 auto 20px;
+  }
+  .social-row .btn{
+    flex:1 1 240px;max-width:300px;width:100%;
+    padding:16px 26px;font-size:1.1rem;min-height:60px;
+  }
+  /* About page only: Instagram + Threads + TikTok + X follow buttons — all exactly the same size */
+  #page-about .social-row{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;max-width:860px;width:100%;margin:0;
+  }
+  @media (max-width:900px){
+    #page-about .social-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  #page-about .social-row .btn{
+    width:100%;min-width:0;max-width:none;
+    padding:10px 8px;font-size:.92rem;min-height:48px;gap:7px;white-space:nowrap;
+  }
+  #page-about .social-row .btn svg{width:16px;height:16px;flex:none}
+  @media (max-width:640px){
+    #page-about .social-row{grid-template-columns:1fr;max-width:320px}
+    #page-about .social-row .btn{width:100%}
+  }
+  #page-about .follow-line{font-size:1.08rem;font-weight:800;color:var(--navy);margin:0 0 14px;max-width:34rem;line-height:1.45}
+  footer p{margin:0}
+
+  /* ---------- vocab ---------- */
+  .vocab-progress{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--card-shadow);padding:18px 20px;margin-bottom:22px;
+  }
+  .vp-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:10px}
+  .vp-label{font-family:"Kaushan Script","Yuji Syuku","M PLUS Rounded 1c",sans-serif;font-size:1.3rem;color:var(--navy)}
+  .vp-reset{
+    appearance:none;background:none;border:0;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;
+    color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;padding:4px 2px;
+  }
+  .vp-reset:hover{color:var(--verm)}
+  .vp-reset.confirm{color:var(--verm)}
+  .vp-bar{height:14px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line);overflow:hidden}
+  .vp-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--verm));transition:width .35s ease}
+  @media (prefers-reduced-motion: reduce){ .vp-fill{transition:none} }
+  .vp-note{margin:10px 0 0;color:var(--ink-soft);font-size:.85rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .chip{
+    appearance:none;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--navy);
+    border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:.92rem;min-height:40px;
+    display:inline-flex;align-items:center;
+  }
+  .chip .n{color:var(--ink-soft);font-size:.8rem;margin-left:5px}
+  .chip:hover{border-color:var(--pink)}
+  .chip[aria-pressed="true"]{background:var(--verm);border-color:var(--verm);color:#FFF8EC}
+  .chip[aria-pressed="true"] .n{color:inherit;opacity:.85}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{color:#0E1830} }
+  .grid-vocab{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .word-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--card-shadow);padding:16px;display:flex;flex-direction:column;
+  }
+  .word-card .w-kanji{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;
+    font-size:1.85rem;line-height:1.3;color:var(--navy);overflow-wrap:anywhere;
+  }
+  .word-card .w-read{color:var(--verm);font-weight:700;font-size:.97rem}
+  .word-card .w-en{color:var(--ink-soft);font-size:.95rem}
+  .word-card .w-cat{
+    align-self:flex-start;margin-top:10px;font-size:.7rem;font-weight:800;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--navy);background:var(--paper-2);
+    border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+  }
+  .know-btn{
+    appearance:none;cursor:pointer;margin-top:14px;
+    border:1.5px solid var(--line);background:var(--paper-2);color:var(--navy);
+    border-radius:999px;padding:9px 12px;font:inherit;font-weight:800;font-size:.92rem;min-height:42px;width:100%;
+  }
+  .know-btn:hover{border-color:var(--pink);color:var(--pink)}
+  .word-card.known{background:var(--known-bg);border-color:var(--known-line)}
+  .word-card.known .know-btn{background:var(--navy);border-color:var(--navy);color:#FFF8EC}
+  @media (prefers-color-scheme: dark){ .word-card.known .know-btn{color:#0E1830} }
+
+  /* flashcards */
+  .flash-wrap{max-width:540px;margin:0 auto}
+  .flash-count{text-align:center;color:var(--ink-soft);font-weight:800;margin:0 0 8px}
+  .flash-track{height:6px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line);overflow:hidden;margin-bottom:18px}
+  .flash-fill{height:100%;width:0%;background:var(--verm);transition:width .3s ease}
+  @media (prefers-reduced-motion: reduce){ .flash-fill{transition:none} }
+  .flash-scene{perspective:1200px;margin-bottom:18px}
+  .flashcard{
+    appearance:none;background:none;border:0;padding:0;width:100%;height:300px;cursor:pointer;
+    font:inherit;color:inherit;display:block;
+  }
+  .fc-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+  .flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+  @media (prefers-reduced-motion: reduce){ .fc-inner{transition:none} }
+  .fc-face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:var(--paper);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--card-shadow);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    padding:26px;text-align:center;
+  }
+  .fc-back{transform:rotateY(180deg)}
+  .fc-kanji{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;font-size:3.2rem;line-height:1.2;color:var(--navy);overflow-wrap:anywhere}
+  .fc-kana{font-size:1.3rem;color:var(--verm);font-weight:700}
+  .fc-hint{font-size:.82rem;color:var(--ink-soft);font-weight:700;letter-spacing:.04em}
+  .fc-romaji{font-size:1.7rem;color:var(--verm);font-weight:800}
+  .fc-english{font-size:1.25rem;color:var(--ink)}
+  .fc-cat{
+    font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);
+    background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+  }
+  .flash-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .flash-actions .btn{flex:1 1 200px;max-width:250px;cursor:pointer;font:inherit}
+  .flash-done{text-align:center;padding:26px 10px}
+  .flash-done p{font-size:1.1rem;color:var(--ink);margin:0 0 16px}
+  @media (max-width:480px){ .flashcard{height:260px} .fc-kanji{font-size:2.6rem} }
+
+  /* ---------- lightbox ---------- */
+  dialog#lightbox{
+    border:0;padding:0;background:transparent;max-width:min(94vw,880px);width:100%;
+  }
+  dialog#lightbox::backdrop{background:rgba(10,20,40,.78)}
+  .lb-frame{background:var(--paper);border-radius:20px;padding:14px;box-shadow:var(--card-shadow)}
+  .lb-frame img{width:100%;max-height:72vh;object-fit:contain;border-radius:12px;background:var(--paper-2)}
+  .lb-bar{display:flex;align-items:center;gap:10px;padding:12px 4px 2px}
+  .lb-title{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;color:var(--navy);flex:1;font-size:1.02rem}
+  .lb-btn{
+    appearance:none;border:1.5px solid var(--line);background:var(--paper-2);color:var(--navy);
+    width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.15rem;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  .lb-btn:hover{border-color:var(--pink);color:var(--pink)}
+
+  /* ---------- flashcards page: the locked card design (cream/navy/vermillion) ---------- */
+  /* full screen: while this page is active the site header, nav and footer
+     are hidden completely and the stage is fixed to the whole viewport
+     (see the rule below) — no page padding or margins around the deck,
+     edge to edge on mobile, a centred column on desktop */
+  #page-flashcards{padding-top:0}
+  body[data-current="flashcards"] main{padding-left:0;padding-right:0;padding-bottom:0}
+  body[data-current="flashcards"] header.nav{display:none}
+  body[data-current="flashcards"] footer{display:none}
+  .fc-stage{
+    --fc-cream:#FFF8EC;--fc-navy:#1B2A4A;--fc-verm:#C0392B;--fc-gray:#6E6E6E;--fc-dark:#26262E;
+    max-width:520px;margin:0 auto;line-height:1.35;
+    display:flex;flex-direction:column;background:var(--fc-cream);color:var(--fc-navy);
+    font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  /* while the Flashcards page is active the stage is pinned to the ENTIRE
+     viewport: top band flush with the top of the screen, group bar on the
+     front and grading bar on the back flush with the bottom edge, and the
+     page itself never scrolls */
+  body[data-current="flashcards"]{overflow:hidden}
+  body[data-current="flashcards"] .fc-stage{
+    position:fixed;left:0;right:0;bottom:0;top:0;height:100dvh;min-height:0;z-index:40;
+  }
+  /* the way back out: the "Flashcards" label in the top band is a quiet tap
+     target to Home — same look as the band text, just tappable */
+  .fc-home-link{
+    appearance:none;background:none;border:0;color:#fff;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;
+    padding:4px 8px 4px 0;margin:0;text-align:left;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fc-band.center{position:relative}
+  .fc-band .fc-home-link.fc-band-left{
+    position:absolute;left:3.3%;top:50%;transform:translateY(-50%);padding-right:0;
+  }
+  .fc-card{flex:1;display:flex;flex-direction:column;min-height:0}
+  .fc-band{background:var(--fc-navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:.4dvh 3.3%;font-weight:700;font-size:15px;flex:none}
+  .fc-band.center{justify-content:center;padding:.4dvh 2%;font-size:19px}
+  .fc-front-word{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:27vw;font-weight:600;cursor:pointer}
+  @media(min-width:520px){.fc-front-word{font-size:140px}}
+  .fc-hint-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:3.8dvh;flex:none}
+  .fc-hint-txt{font-size:28px;color:var(--fc-verm);font-weight:700;min-height:36px;line-height:36px}
+  .fc-hint-btn{width:30%;min-width:158px;appearance:none;cursor:pointer;background:linear-gradient(#35496E,#1F2C47);color:#fff;border:none;border-radius:14px;padding:1.15dvh 0;font-size:17px;font-weight:700;font-family:inherit;text-shadow:0 2px 0 rgba(0,0,0,.5),0 -1px 0 rgba(255,255,255,.25);box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 1px 1px rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.35)}
+  .fc-hint-btn:active{transform:translateY(1px)}
+  /* the front's group strip shares the back grading bar's bottom slot:
+     same fixed height (8.5dvh, min 62px — a height-only unit, never
+     width-derived), last in the front's flex column so it stays pinned
+     flush to the bottom of the fixed stage, and overflow hidden so its
+     own content can never push it past the viewport edge */
+  .fc-groups{display:flex;height:8.5dvh;min-height:62px;flex:none;overflow:hidden;background:#A79E8D}
+  .fc-groups div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:500;border-right:2px solid rgba(90,80,70,.5);background:#C6BFAE;color:#57534A;position:relative}
+  .fc-groups div:last-child{border-right:none}
+  .fc-groups .fc-cnt{font-size:clamp(15px,4.4vw,21px);line-height:1.05;font-weight:600}
+  .fc-groups .fc-lab{font-size:9.5px;font-weight:700;letter-spacing:.01em;text-transform:none;line-height:1.1;text-align:center;padding:0 2px;white-space:nowrap}
+  .fc-g0{background:#F6E3DE}.fc-g1{background:#FDF6EC}.fc-g2{background:#F7EFDA}.fc-g3{background:#EDF3E2}.fc-g4{background:#E2F0E4}
+  /* the box the current card is in is marked by colour alone: every other
+     box sits back in flat grey, this one uses the same cream as the card
+     background, with bold text — clear without a stark pure-white fill */
+  .fc-groups div.cur{background:var(--fc-cream);color:var(--fc-navy)}
+  .fc-groups div.cur .fc-cnt{font-weight:800}
+  .fc-groups div.cur .fc-lab{color:var(--fc-verm)}
+  /* the answer (back) side has no group strip — the boxes already show
+     on the front, and the back's Stats section carries a Box row instead,
+     so the answer area gets the freed height and still fits one screen */
+  .fc-scroll{overflow:hidden;display:flex;flex-direction:column;flex:1;min-height:0}
+  .fc-wordwrap{position:relative;text-align:center;margin-top:.5dvh}
+  .fc-bigword{display:inline-block;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:11vw;font-weight:600;line-height:1.05}
+  @media(min-width:520px){.fc-bigword{font-size:60px}}
+  .fc-spk-round{position:absolute;top:54%;transform:translateY(-50%);width:8.4vw;height:8.4vw;max-width:44px;max-height:44px;border:none;background:none;padding:0;cursor:pointer}
+  .fc-spk-round svg{width:100%;height:100%;display:block}
+  .fc-reading{text-align:center;color:var(--fc-verm);font-size:4.6vw;font-weight:700;margin-top:.25dvh}
+  @media(min-width:520px){.fc-reading{font-size:24px}}
+  .fc-meaning{text-align:center;color:var(--fc-gray);font-size:3.8vw;margin-top:.2dvh}
+  @media(min-width:520px){.fc-meaning{font-size:20px}}
+  /* the card picture: its background is the card cream, so it sits plainly on
+     the card — no border, no shadow, no frame */
+  /* width is 36% of the card; as a flex item with min-height:0 it gives up
+     height (object-fit keeps the picture whole) only when a tall back —
+     Related or Forms present — needs the room, so nothing ever scrolls */
+  .fc-art{width:36%;height:auto;margin:.4dvh auto 0;min-height:0;object-fit:contain}
+  .fc-bar{background:var(--fc-navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:.2dvh 2% .2dvh 3.3%;font-weight:700;font-size:14px;margin-top:.4dvh;flex:none}
+  .fc-bar .fc-spk{width:20px;height:20px;border:none;background:none;padding:0;cursor:pointer;flex:none}
+  .fc-bar .fc-spk svg{width:100%;height:100%;display:block}
+  .fc-ex{text-align:left;padding:.5dvh 3% 0 3.3%}
+  .fc-ex .jp{font-size:4.4vw;font-weight:700;color:var(--fc-dark);white-space:nowrap;line-height:1.3}
+  @media(min-width:520px){.fc-ex .jp{font-size:24px}}
+  .fc-ex .jp b,.fc-ex .kana b{color:var(--fc-verm)}
+  .fc-ex .kana,.fc-ex .rom,.fc-ex .en{color:var(--fc-gray);font-size:3.25vw;margin-top:.22dvh;white-space:nowrap;line-height:1.3}
+  @media(min-width:520px){.fc-ex .kana,.fc-ex .rom,.fc-ex .en{font-size:18px}}
+  .fc-ex .gray{color:var(--fc-gray)}
+  .fc-rel{padding:.45dvh 3.3%;font-size:3.8vw}
+  @media(min-width:520px){.fc-rel{font-size:20px}}
+  .fc-rel .row{padding:.2dvh 0}
+  .fc-rel b{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:4.6vw;font-weight:600}
+  @media(min-width:520px){.fc-rel b{font-size:24px}}
+  .fc-rel .k{color:var(--fc-verm);font-weight:700}
+  .fc-rel .e{color:var(--fc-gray)}
+  .fc-forms{display:grid;grid-template-columns:1fr 1fr;gap:1.4dvh 3%;padding:.9dvh 3.3%}
+  .fc-forms .lab{color:#9a9a9a;font-size:12px}
+  .fc-forms .val{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:4.2vw;font-weight:600}
+  @media(min-width:520px){.fc-forms .val{font-size:22px}}
+  .fc-stats{padding:.45dvh 3.3%;font-size:3.45vw;color:var(--fc-navy);font-weight:400}
+  @media(min-width:520px){.fc-stats{font-size:19px}}
+  .fc-stats .row{display:flex;justify-content:flex-start;gap:5px;padding:.08dvh 0;line-height:1.25;font-family:inherit;font-size:inherit;color:inherit;font-weight:400}
+  .fc-stats .row span,.fc-stats .v{font-family:inherit;font-size:inherit;color:inherit;font-weight:400}
+  .fc-grade{display:flex;height:8.5dvh;min-height:62px;flex:none}
+  .fc-grade button{border:none;font-size:clamp(22px,6.5vw,34px);color:#26262e;padding:0;cursor:pointer;font-family:inherit;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+  .fc-grade .x{flex:505;background:linear-gradient(#E58A83,#C0453E 55%,#A93430);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.22)}
+  .fc-grade .o{flex:190;background:linear-gradient(#35486F,var(--fc-navy) 55%,#101A30);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.25)}
+  /* the OK button is the written word "OK", not an emoji or an icon:
+     clean bold type as the ✕ and ✓ glyphs either side of it, sized a
+     touch smaller so the two letters sit level with them. Its segment
+     is the site's deep navy (same as the Example/Stats bars) so it reads
+     as an active button, not a switched-off grey — and on the dark navy
+     the letters are cream, so they stay clearly readable */
+  .fc-grade .o{display:flex;align-items:center;justify-content:center;font-size:clamp(16px,4.6vw,24px);font-weight:700;letter-spacing:.04em;line-height:1;color:var(--fc-cream);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+  /* the ✗ and ✓ glyphs sit a little bigger than the shared button size
+     (the OK text keeps its own smaller size, set just above). The glyphs
+     are the same cream as the OK letters — the red and green segments
+     themselves are unchanged — with the same dark text shadow as OK so
+     the cream reads clearly on both colours */
+  .fc-grade .x,.fc-grade .t{font-size:clamp(28px,8vw,42px);line-height:1;color:var(--fc-cream);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .fc-grade .t{flex:505;background:linear-gradient(#A9DE85,#6FB34A 55%,#579A38);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.22)}
+  /* the OK button is present for boxes 1–4 (New, A little, Getting
+     there, Almost) and absent only for box 5 (Know), where the card
+     is already fully known — the script builds it fresh for every
+     card that earns one, and leaves it out for Know cards (see
+     fcPaintGradeBar) — and the ✓ button widens into the space it
+     took: ✓ grows from a 505 share to 505+190, keeping the total at
+     1200 so the ✕ button keeps its exact width */
+  .fc-grade.no-ok .t{flex:695}
+  /* ---------- cover page + settings + door exit ---------- */
+  .fc-band-right{display:inline-flex;align-items:center;gap:10px}
+  .fc-door-btn{
+    appearance:none;background:transparent;border:none;color:#fff;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;flex:none;padding:4px 2px;
+    font-family:inherit;font-size:14px;font-weight:700;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fc-door-btn:active{transform:translateY(1px);opacity:.75}
+  .fc-door-btn svg{width:22px;height:22px;display:block;flex:none}
+  .fc-band .fc-door-btn.fc-band-right{position:absolute;right:3.3%;top:50%;transform:translateY(-50%)}
+  .fc-band .fc-door-btn.fc-band-right:active{transform:translateY(-50%) translateY(1px)}
+  .fc-front-word.en{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:11vw;font-weight:800;padding:0 6%}
+  @media(min-width:520px){.fc-front-word.en{font-size:52px}}
+  /* cover: the front page of the deck — title, picture, progress, Start, Settings */
+  .fc-cover-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2.2dvh 6% 3dvh;min-height:0}
+  .fc-cover-kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fc-verm);margin:0}
+  .fc-cover-title{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:44px;font-weight:600;line-height:1.1;margin:.6dvh 0 0}
+  .fc-cover-sub{color:var(--fc-gray);font-size:16px;margin:.7dvh 0 0}
+  .fc-cover-art{width:34%;max-width:170px;height:auto;margin:1.6dvh auto 0;object-fit:contain}
+  .fc-progress-label{width:100%;text-align:center;font-size:14px;font-weight:800;color:var(--fc-navy);margin:2dvh 0 0;line-height:1.2}
+  .fc-cover-groups{display:flex;width:100%;margin-top:.6dvh;border:1px solid rgba(90,80,70,.35);overflow:hidden}
+  .fc-cover-groups div{flex:1;padding:7px 0 6px;font-size:17px;font-weight:700;border-right:2px solid rgba(90,80,70,.35)}
+  .fc-cover-groups div:last-child{border-right:none}
+  .fc-cover-groups span{display:block;font-size:9.5px;font-weight:700;color:var(--fc-gray);letter-spacing:.01em;white-space:nowrap}
+  .fc-cover-plan,.fc-cover-goal{width:100%;text-align:left;font-size:15px;line-height:1.5;color:var(--fc-dark);font-weight:700}
+  .fc-cover-plan{margin-top:1.8dvh}
+  .fc-cover-goal{margin-top:0}
+  .fc-cover-plan p,.fc-cover-goal p{margin:0 0 4px;font-weight:700;color:inherit}
+  .fc-cover-plan b,.fc-cover-goal b{color:inherit;font-weight:700}
+  /* goal lines: "Words per day:" and its number stay in the standard
+     line colour (var(--fc-dark), the same as the rest of the block's
+     plain text) with no colour of their own; only "done" is in the
+     Know/✓ green (darkened shade of the button green #579A38 so bold
+     text stays readable on cream) and only "to go" is in the
+     ✗ vermillion — the words themselves carry the meaning, colour
+     is only reinforcement */
+  .fc-cover-goal .fc-perday{color:var(--fc-dark)}
+  .fc-cover-goal .fc-done{color:#3D7A2A}
+  .fc-cover-goal .fc-togo{color:var(--fc-verm)}
+  .fc-date-input{
+    margin-top:10px;font:inherit;font-size:16px;color:var(--fc-navy);
+    background:#fff;border:1.5px solid rgba(27,42,74,.35);border-radius:10px;padding:9px 12px;min-height:44px;width:100%;max-width:260px;
+  }
+  .fc-clear-date{
+    appearance:none;background:none;border:0;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;
+    color:var(--fc-gray);text-decoration:underline;text-underline-offset:3px;padding:6px 2px;margin-left:10px;
+  }
+  .fc-cover-actions{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:10dvh}
+  .fc-start-btn{
+    appearance:none;cursor:pointer;width:100%;border:none;border-radius:16px;padding:16px 0;
+    background:linear-gradient(#35496E,#1F2C47);color:#fff;font-family:inherit;font-size:19px;font-weight:800;
+    text-shadow:0 2px 0 rgba(0,0,0,.5);box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 1px 1px rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.35);
+  }
+  .fc-start-btn:active{transform:translateY(1px)}
+  /* settings: a small cog at the top right of the cover's top band, lowered
+     so the cog-and-label unit sits centred in the band, with the word
+     SETTINGS flat underneath the cog */
+  .fc-cog-btn{
+    appearance:none;cursor:pointer;background:transparent;border:none;padding:2px 4px;margin:0;
+    color:#fff;flex:none;-webkit-tap-highlight-color:transparent;border-radius:8px;
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  }
+  .fc-cog-btn:active{transform:translateY(1px)}
+  .fc-cog-btn svg{width:22px;height:22px;display:block}
+  .fc-cog-btn .fc-cog-label{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.14em;line-height:1;color:#fff}
+  /* settings panel: rows of switches and segmented choices, scrolls inside the stage */
+  .fc-settings-body{flex:1;overflow-y:auto;padding:1.6dvh 5.5% 3dvh;min-height:0}
+  .fc-settings-body h3{margin:0 0 2px;font-size:21px;color:var(--fc-navy)}
+  .fc-settings-body .fc-set-note{margin:0 0 6px;color:var(--fc-gray);font-size:13.5px}
+  .fc-set-row{padding:13px 0 14px;border-bottom:1px solid rgba(27,42,74,.16)}
+  .fc-set-row:last-child{border-bottom:none}
+  .fc-set-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .fc-set-label{font-size:16.5px;font-weight:800;color:var(--fc-navy)}
+  .fc-set-desc{font-size:13.5px;color:var(--fc-gray);margin-top:2px;line-height:1.45}
+  .fc-switch{
+    appearance:none;cursor:pointer;flex:none;width:54px;height:31px;border-radius:999px;border:2px solid #B9B2A4;
+    background:#E9E2D2;position:relative;padding:0;-webkit-tap-highlight-color:transparent;
+  }
+  .fc-switch::after{content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .16s ease}
+  .fc-switch[aria-checked="true"]{background:var(--fc-navy);border-color:var(--fc-navy)}
+  .fc-switch[aria-checked="true"]::after{left:25px}
+  @media (prefers-reduced-motion: reduce){ .fc-switch::after{transition:none} }
+  .fc-seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .fc-seg button{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;color:var(--fc-navy);
+    background:#fff;border:1.5px solid rgba(27,42,74,.35);border-radius:999px;padding:8px 13px;min-height:38px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fc-seg button[aria-pressed="true"]{background:var(--fc-navy);border-color:var(--fc-navy);color:#fff}
+  /* new-words pace stepped aside while a goal date is in charge: the
+     whole control greys and its buttons disable, and a short note in
+     full strength underneath says why */
+  .fc-set-row.is-stepped-aside .fc-set-label,
+  .fc-set-row.is-stepped-aside .fc-set-desc,
+  .fc-set-row.is-stepped-aside .fc-set-inline{opacity:.45}
+  .fc-set-row.is-stepped-aside .fc-seg button{cursor:default}
+  .fc-pace-goal-note{font-size:13.5px;font-weight:700;color:var(--fc-navy);margin-top:10px;line-height:1.45}
+  .fc-set-inline{display:flex;flex-wrap:wrap;gap:14px 22px}
+  .fc-set-inline .fc-set-sub{min-width:120px}
+  .fc-set-sub .fc-set-label{font-size:14px;color:var(--fc-gray)}
+  /* study time: centred in the top band on cover, front and back, with a
+     small reset button right beside it */
+  .fc-band{position:relative}
+  .fc-time{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap;line-height:1}
+  .fc-time-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .fc-reset-time{
+    appearance:none;cursor:pointer;flex:none;width:26px;height:26px;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;padding:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fc-reset-time svg{width:14px;height:14px;display:block}
+  .fc-reset-time:active{transform:scale(.9);opacity:.8}
+  .fc-back-center{display:inline-flex;align-items:center;gap:8px}
+  .fc-back-center .fc-back-dot{opacity:.55;font-weight:700}
+  /* reset cards option in Settings */
+  .fc-reset-cards-wrap{margin-top:10px}
+  .fc-reset-cards-btn{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;
+    background:#fff;border:1.5px solid var(--fc-verm);color:var(--fc-verm);
+    border-radius:999px;padding:9px 16px;min-height:40px;-webkit-tap-highlight-color:transparent;
+  }
+  .fc-reset-cards-btn:active{transform:translateY(1px)}
+  .fc-reset-cards-btn.confirm{background:var(--fc-verm);color:#fff}
+  /* report a bug in Settings: a normal navy option (not a danger
+     action like Reset cards), opening a small message box inline */
+  .fc-bug-wrap{margin-top:10px}
+  .fc-bug-btn{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;
+    background:#fff;border:1.5px solid var(--fc-navy);color:var(--fc-navy);
+    border-radius:999px;padding:9px 16px;min-height:40px;-webkit-tap-highlight-color:transparent;
+  }
+  .fc-bug-btn:active{transform:translateY(1px)}
+  .fc-bug-box{margin-top:12px}
+  .fc-bug-text{
+    width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;line-height:1.45;
+    color:var(--fc-navy);background:#fff;border:1.5px solid rgba(27,42,74,.35);border-radius:12px;
+    padding:10px 12px;min-height:96px;resize:vertical;-webkit-tap-highlight-color:transparent;
+  }
+  .fc-bug-text:focus{outline:2px solid var(--fc-navy);outline-offset:1px}
+  .fc-bug-actions{display:flex;gap:10px;margin-top:10px}
+  .fc-bug-send{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;
+    background:var(--fc-navy);border:1.5px solid var(--fc-navy);color:var(--fc-cream);
+    border-radius:999px;padding:9px 20px;min-height:40px;-webkit-tap-highlight-color:transparent;
+  }
+  .fc-bug-send:disabled{opacity:.4;cursor:default}
+  .fc-bug-send:not(:disabled):active{transform:translateY(1px)}
+  .fc-bug-cancel{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;
+    background:#fff;border:1.5px solid rgba(27,42,74,.4);color:var(--fc-navy);
+    border-radius:999px;padding:9px 16px;min-height:40px;-webkit-tap-highlight-color:transparent;
+  }
+  .fc-bug-cancel:active{transform:translateY(1px)}
+  .fc-bug-status{margin-top:10px;font-size:14px;font-weight:700;color:var(--fc-navy);line-height:1.45}
+  .fc-bug-status.err{color:var(--fc-verm)}
+</style>
+</head>
+<body data-current="home">
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#home" data-nav="home"><span class="hanko" aria-hidden="true">梅</span>Mei Sensai</a>
+    <nav class="nav-links" aria-label="Pages">
+      <button type="button" data-nav="home" class="active" aria-current="page">Home</button>
+      <button type="button" data-nav="kana">Kana</button>
+      <button type="button" data-nav="fun">Fun Japanese</button>
+      <button type="button" data-nav="kanji">Kanji Time</button>
+      <button type="button" data-nav="charts">Charts</button>
+      <button type="button" data-nav="hospital">Hospital Check-in</button>
+      <button type="button" data-nav="vocab">Vocab</button>
+      <button type="button" data-nav="flashcards">Flashcards</button>
+      <button type="button" data-nav="photos">Photos</button>
+      <button type="button" data-nav="ask">Ask Mei</button>
+      <button type="button" data-nav="about">About</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= PAGE: HOME ================= -->
+  <section class="page active" id="page-home" data-page="home" aria-label="Home">
+    <div class="site-title">
+      <h1><span class="hanko" aria-hidden="true">梅</span>Mei <span class="accent">Sensai</span></h1>
+      <img class="title-art" src="assets/anime-mei-teacher.png" alt="Anime Mei as a teacher, pointing at a blackboard with the hiragana あ" />
+      <p class="headline">Japanese for <span class="accent">beginners</span></p>
+    </div>
+    <div class="hero">
+      <span class="hero-jp" aria-hidden="true">日本語</span>
+      <nav class="home-buttons" aria-label="Pages — start here">
+        <button type="button" data-nav="home" class="active" aria-current="page">Home</button>
+        <button type="button" data-nav="kana">Kana</button>
+        <button type="button" data-nav="fun">Fun Japanese</button>
+        <button type="button" data-nav="kanji">Kanji Time</button>
+        <button type="button" data-nav="charts">Charts</button>
+        <button type="button" data-nav="hospital">Hospital Check-in</button>
+        <button type="button" data-nav="vocab">Vocab</button>
+        <button type="button" data-nav="flashcards">Flashcards</button>
+        <button type="button" data-nav="photos">Photos</button>
+        <button type="button" data-nav="ask">Ask Mei</button>
+        <button type="button" data-nav="about">About</button>
+      </nav>
+      <div class="hero-text">
+        <div class="app-banner">
+          <button type="button" class="app-pill" id="app-pill" aria-expanded="false" aria-controls="app-steps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.8h3"/></svg>
+            Add to Home Screen
+            <span class="chev" aria-hidden="true">⌄</span>
+          </button>
+          <div class="steps" id="app-steps" hidden>
+            <p><b>iPhone:</b> in Safari, tap <b>Share</b>, then <b>“Add to Home Screen.”</b></p>
+            <p><b>Android:</b> in Chrome, tap the <b>menu</b> (⋮), then <b>“Install app.”</b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= PAGE: KANA ================= -->
+  <section class="page" id="page-kana" data-page="kana" aria-label="Kana">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Kana — the two starter alphabets</h2>
+      <p>Every character comes with a little picture story, so the shape reminds you of the sound. Work through the rows in order — tap any card to see it big.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Choose a kana set">
+      <button role="tab" id="tab-hira" aria-selected="true" aria-controls="panel-hira" data-tab="hira">Hiragana</button>
+      <button role="tab" id="tab-kata" aria-selected="false" aria-controls="panel-kata" data-tab="kata">Katakana</button>
+    </div>
+    <div id="panel-hira" role="tabpanel" aria-labelledby="tab-hira">
+      <div class="grid grid-kana" id="grid-hira"></div>
+    </div>
+    <div id="panel-kata" role="tabpanel" aria-labelledby="tab-kata" class="hidden">
+      <div class="grid grid-kana" id="grid-kata"></div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE: FUN JAPANESE ================= -->
+  <section class="page" id="page-fun" data-page="fun" aria-label="Fun Japanese">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Fun Japanese — 31 daily lessons</h2>
+      <p>One poster a day, each with a handful of phrases you will actually use — in Japanese, romaji, and English. Tap a poster to read it up close.</p>
+    </div>
+    <div class="search-row">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="lesson-search" placeholder="Search lessons — try “food”, “train”, “hotel”…" aria-label="Search lessons" />
+      </label>
+      <span class="count-note" id="lesson-count"></span>
+    </div>
+    <div class="grid grid-fun" id="grid-fun"></div>
+    <p class="no-results hidden" id="fun-none">No lesson matches that yet — try a shorter word.</p>
+  </section>
+
+  <!-- ================= PAGE: CHARTS ================= -->
+  <section class="page" id="page-charts" data-page="charts" aria-label="Charts">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Charts — whole sets on one sheet</h2>
+      <p>One complete reference sheet per chart — every word in the set, with kanji, readings and English. Perfect for saving and sharing. Tap a chart to read it up close.</p>
+    </div>
+    <div class="grid grid-fun" id="grid-charts"></div>
+  </section>
+
+  <!-- ================= PAGE: HOSPITAL CHECK-IN PRACTICE ================= -->
+  <section class="page" id="page-hospital" data-page="hospital" aria-label="Hospital Check-in Practice">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Hospital Check-in Practice</h2>
+      <p>Going to a Japanese hospital? Practise the My Number card check-in machine here first: all five real machines, step by step.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-solid" href="https://hospital-check-in-practice.netlify.app/">Practise hospital check-in</a>
+    </div>
+  </section>
+
+  <!-- ================= PAGE: VOCAB ================= -->
+  <section class="page" id="page-vocab" data-page="vocab" aria-label="Vocab">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Vocab — 1,000 words to collect</h2>
+      <p>Everyday Japanese words in fifteen handy groups. Browse the cards, flip through flashcards, and tap “Know it” on the words you have learned — watch your progress bar fill up.</p>
+    </div>
+
+    <div class="vocab-progress">
+      <div class="vp-top">
+        <span class="vp-label" id="vocab-progress-label">You know 0 of 1,000 words</span>
+        <button type="button" class="vp-reset" id="vocab-reset">Reset progress</button>
+      </div>
+      <div class="vp-bar" role="progressbar" aria-label="Words you know" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="vocab-progress-bar">
+        <div class="vp-fill" id="vocab-progress-fill"></div>
+      </div>
+      <p class="vp-note">Your progress is saved in this browser.</p>
+    </div>
+
+    <div class="chips" id="vocab-chips" role="group" aria-label="Filter words by category"></div>
+
+    <div class="search-row">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input type="search" id="vocab-search" placeholder="Search words — kanji, kana, romaji or English…" aria-label="Search words" />
+      </label>
+      <span class="count-note" id="vocab-count"></span>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Choose study mode">
+      <button role="tab" id="tab-browse" aria-selected="true" data-vmode="browse">Browse</button>
+      <button role="tab" id="tab-flash" aria-selected="false" data-vmode="flash">Flashcards</button>
+    </div>
+
+    <div id="vocab-browse">
+      <div class="grid grid-vocab" id="grid-vocab"></div>
+      <p class="no-results hidden" id="vocab-none">No words match that yet — try a shorter search, or pick “All”.</p>
+    </div>
+
+    <div id="vocab-flash" class="hidden">
+      <div class="flash-wrap">
+        <p class="flash-count" id="flash-count"></p>
+        <div class="flash-track"><div class="flash-fill" id="flash-fill"></div></div>
+        <div class="flash-scene" id="flash-scene">
+          <button type="button" class="flashcard" id="flashcard" aria-label="Flashcard — tap to flip">
+            <span class="fc-inner">
+              <span class="fc-face fc-front">
+                <span class="fc-kanji" id="fc-kanji"></span>
+                <span class="fc-kana" id="fc-kana"></span>
+                <span class="fc-hint">Tap to flip</span>
+              </span>
+              <span class="fc-face fc-back">
+                <span class="fc-romaji" id="fc-romaji"></span>
+                <span class="fc-english" id="fc-english"></span>
+                <span class="fc-cat" id="fc-cat"></span>
+                <span class="fc-hint">Tap to flip back</span>
+              </span>
+            </span>
+          </button>
+        </div>
+        <div class="flash-actions" id="flash-actions">
+          <button type="button" class="btn btn-ghost" id="flash-learning">Still learning</button>
+          <button type="button" class="btn btn-solid" id="flash-know">I know this</button>
+        </div>
+        <div class="flash-done hidden" id="flash-done">
+          <p id="flash-done-text">That's the whole set — nice work!</p>
+          <button type="button" class="btn btn-solid" id="flash-again">Shuffle &amp; start again</button>
+        </div>
+        <p class="no-results hidden" id="flash-none">No words in this set yet — try “All”, or clear the search.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE: FLASHCARDS ================= -->
+  <section class="page" id="page-flashcards" data-page="flashcards" aria-label="Flashcards">
+    <div class="fc-stage" id="fc-stage">
+      <div class="fc-card" id="fc-cover">
+        <div class="fc-band"><button type="button" class="fc-home-link" data-nav="home" aria-label="Back to Home">‹ Flashcards</button><span class="fc-time fc-time-center"><span id="fc-cover-mins">0 mins</span><button type="button" class="fc-reset-time" data-fc-reset-time aria-label="Reset study time" title="Reset study time"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span><span class="fc-band-right"><button type="button" class="fc-cog-btn" id="fc-settings-btn" aria-label="Open flashcard settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="fc-cog-label" aria-hidden="true">SETTINGS</span></button></span></div>
+        <div class="fc-cover-body">
+          <p class="fc-cover-kicker">Lessons 1–50</p>
+          <h2 class="fc-cover-title">Flashcards</h2>
+          <p class="fc-cover-sub">Words from all 50 lessons, deck by deck.<br />Lesson 1 · People — five words: 私 · 僕 · あなた · 彼 · 彼女<br />Tap a card, say it out loud, then grade yourself.</p>
+          <img class="fc-cover-art" src="assets/deck/art-1.jpg?v=3" alt="Picture for 私 (watashi) — I; me" />
+          <p class="fc-progress-label" id="fc-progress-label">Progress bar</p>
+          <div class="fc-cover-groups" id="fc-cover-groups" aria-label="Progress bar — words in each group"></div>
+          <div class="fc-cover-plan" id="fc-cover-plan"></div>
+          <div class="fc-cover-goal" id="fc-cover-goal"></div>
+          <div class="fc-cover-actions">
+            <button type="button" class="fc-start-btn" id="fc-start-btn">Start studying</button>
+          </div>
+        </div>
+      </div>
+      <div class="fc-card hidden" id="fc-settings">
+        <div class="fc-band"><button type="button" class="fc-home-link" id="fc-settings-back" aria-label="Back to the flashcards cover">‹ Back</button></div>
+        <div class="fc-settings-body">
+          <h3>How your cards work</h3>
+          <p class="fc-set-note">Changes save straight away, in this browser.</p>
+          <div class="fc-set-row">
+            <div class="fc-set-head">
+              <div><div class="fc-set-label">Audio</div><div class="fc-set-desc">All card sounds — the word, the example, everything.</div></div>
+              <button type="button" class="fc-switch" id="fc-set-audio" role="switch" aria-checked="true" aria-label="Audio on or off"></button>
+            </div>
+          </div>
+          <div class="fc-set-row">
+            <div class="fc-set-head">
+              <div><div class="fc-set-label">Vibration</div><div class="fc-set-desc">A small buzz on every tap, where your phone allows it.</div></div>
+              <button type="button" class="fc-switch" id="fc-set-vibration" role="switch" aria-checked="true" aria-label="Vibration on or off"></button>
+            </div>
+          </div>
+          <div class="fc-set-row">
+            <div class="fc-set-label">Auto-play on flip</div>
+            <div class="fc-set-desc">Hear the word the moment the card turns over.</div>
+            <div class="fc-seg" data-setgroup="autoplay" role="group" aria-label="Auto-play word audio on flip">
+              <button type="button" data-value="off" aria-pressed="false">Off</button>
+              <button type="button" data-value="once" aria-pressed="true">Once</button>
+              <button type="button" data-value="twice" aria-pressed="false">Twice</button>
+              <button type="button" data-value="three" aria-pressed="false">3 times</button>
+            </div>
+          </div>
+          <div class="fc-set-row">
+            <div class="fc-set-head">
+              <div><div class="fc-set-label">Romaji</div><div class="fc-set-desc">Show the romaji reading on the answer side and in examples.</div></div>
+              <button type="button" class="fc-switch" id="fc-set-romaji" role="switch" aria-checked="true" aria-label="Romaji show or hide"></button>
+            </div>
+          </div>
+          <div class="fc-set-row">
+            <div class="fc-set-label">Direction</div>
+            <div class="fc-set-desc">Which side of the card you see first.</div>
+            <div class="fc-seg" data-setgroup="direction" role="group" aria-label="Card direction">
+              <button type="button" data-value="jp-en" aria-pressed="true">Japanese → English</button>
+              <button type="button" data-value="en-jp" aria-pressed="false">English → Japanese</button>
+              <button type="button" data-value="mix" aria-pressed="false">Mix</button>
+            </div>
+          </div>
+          <div class="fc-set-row" id="fc-pace-row">
+            <div class="fc-set-label">New words pace</div>
+            <div class="fc-set-desc">Your daily target for brand-new words — a target to aim at. Every card stays studyable, target or not.</div>
+            <div class="fc-set-inline">
+              <div class="fc-set-sub">
+                <div class="fc-set-label">Amount</div>
+                <div class="fc-seg" data-setgroup="newAmount" role="group" aria-label="New words amount">
+                  <button type="button" data-value="1" aria-pressed="false">1</button>
+                  <button type="button" data-value="5" aria-pressed="true">5</button>
+                  <button type="button" data-value="10" aria-pressed="false">10</button>
+                  <button type="button" data-value="20" aria-pressed="false">20</button>
+                </div>
+              </div>
+              <div class="fc-set-sub">
+                <div class="fc-set-label">Per</div>
+                <div class="fc-seg" data-setgroup="newPeriod" role="group" aria-label="New words period">
+                  <button type="button" data-value="day" aria-pressed="true">Day</button>
+                  <button type="button" data-value="week" aria-pressed="false">Week</button>
+                  <button type="button" data-value="month" aria-pressed="false">Month</button>
+                </div>
+              </div>
+            </div>
+            <div class="fc-pace-goal-note hidden" id="fc-pace-goal-note">Your goal sets the daily number while a finish date is set.</div>
+          </div>
+          <div class="fc-set-row">
+            <div class="fc-set-label">Review pace</div>
+            <div class="fc-set-desc">How hard the deck pushes words you are still learning.</div>
+            <div class="fc-seg" data-setgroup="reviewPace" role="group" aria-label="Review pace">
+              <button type="button" data-value="relaxed" aria-pressed="false">Relaxed</button>
+              <button type="button" data-value="normal" aria-pressed="true">Normal</button>
+              <button type="button" data-value="fast" aria-pressed="false">Fast</button>
+            </div>
+          </div>
+          <div class="fc-set-row">
+            <div class="fc-set-label">Hint</div>
+            <div class="fc-set-desc">How much of the reading the Hint button reveals, one character per tap. After the last one, the next tap clears it.</div>
+            <div class="fc-seg" data-setgroup="hint" role="group" aria-label="Hint — how many taps of reading to reveal">
+              <button type="button" data-value="1" aria-pressed="false">1 tap</button>
+              <button type="button" data-value="2" aria-pressed="false">2 taps</button>
+              <button type="button" data-value="3" aria-pressed="true">3 taps</button>
+              <button type="button" data-value="full" aria-pressed="false">Tap until full word</button>
+            </div>
+          </div>
+          <div class="fc-set-row">
+            <div class="fc-set-label">Finish by</div>
+            <div class="fc-set-desc">Pick the date you want to know every word in this deck by. I'll work out how many words a day that takes, and show your goal on the cover. Leave it empty for no goal.</div>
+            <div>
+              <input type="date" class="fc-date-input" id="fc-set-finishby" aria-label="Finish by date" />
+              <button type="button" class="fc-clear-date" id="fc-clear-finishby">Clear</button>
+            </div>
+          </div>
+          <div class="fc-set-row">
+            <div class="fc-set-label">Reset cards</div>
+            <div class="fc-set-desc">Put every word in this deck back in New — the first box — and clear its times studied and wrong answers. Your settings and study time stay as they are.</div>
+            <div class="fc-reset-cards-wrap">
+              <button type="button" class="fc-reset-cards-btn" id="fc-reset-cards-btn">Reset cards</button>
+            </div>
+          </div>
+          <div class="fc-set-row">
+            <div class="fc-set-label">Report a bug</div>
+            <div class="fc-set-desc">Something not working? Tell Mei what's wrong and she'll take a look.</div>
+            <div class="fc-bug-wrap">
+              <button type="button" class="fc-bug-btn" id="fc-bug-btn" aria-expanded="false" aria-controls="fc-bug-form">Report a bug</button>
+            </div>
+            <form class="fc-bug-box hidden" id="fc-bug-form" name="bug-report" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+              <input type="hidden" name="form-name" value="bug-report" />
+              <input type="hidden" name="subject" value="Bug report — Mei Sensai Flashcards" />
+              <p class="hidden" aria-hidden="true"><label>Leave this field empty: <input name="bot-field" /></label></p>
+              <textarea class="fc-bug-text" id="fc-bug-text" name="message" rows="4" placeholder="Tell me what's wrong…" aria-label="Your bug report"></textarea>
+              <div class="fc-bug-actions">
+                <button type="submit" class="fc-bug-send" id="fc-bug-send" disabled>Send</button>
+                <button type="button" class="fc-bug-cancel" id="fc-bug-cancel">Cancel</button>
+              </div>
+              <div class="fc-bug-status hidden" id="fc-bug-status" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="fc-card hidden" id="fc-front">
+        <div class="fc-band"><button type="button" class="fc-home-link" data-nav="home" aria-label="Back to Home">‹ Flashcards</button><span class="fc-time fc-time-center"><span id="fc-mins">0 mins</span><button type="button" class="fc-reset-time" data-fc-reset-time aria-label="Reset study time" title="Reset study time"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span><span class="fc-band-right"><button type="button" class="fc-door-btn" data-fc-exit aria-label="Exit — back to the cover page" title="Exit — back to the cover"><span aria-hidden="true">Exit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M2.5 21h19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M15 6.2 20 7.9v10.4l-5-1.7z" fill="currentColor"/><circle cx="17.4" cy="12.4" r="1" fill="#1B2A4A"/></svg></button></span></div>
+        <div class="fc-front-word" id="fc-front-word" role="button" tabindex="0" aria-label="Flashcard — tap the word to turn the card over"></div>
+        <div class="fc-hint-wrap">
+          <div class="fc-hint-txt" id="fc-hint-txt" aria-live="polite"></div>
+          <button type="button" class="fc-hint-btn" id="fc-hint-btn">Hint</button>
+        </div>
+        <div class="fc-groups" id="fc-groups" aria-hidden="true"></div>
+      </div>
+      <div class="fc-card hidden" id="fc-back">
+        <div class="fc-band center" id="fc-back-band"><button type="button" class="fc-home-link fc-band-left" data-nav="home" aria-label="Back to Home">‹ Flashcards</button><span class="fc-back-center"><span id="fc-card-num"></span><span class="fc-back-dot" aria-hidden="true">·</span><span class="fc-time"><span id="fc-back-mins">0 mins</span><button type="button" class="fc-reset-time" data-fc-reset-time aria-label="Reset study time" title="Reset study time"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span></span><button type="button" class="fc-door-btn fc-band-right" data-fc-exit aria-label="Exit — back to the cover page" title="Exit — back to the cover"><span aria-hidden="true">Exit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M2.5 21h19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M15 6.2 20 7.9v10.4l-5-1.7z" fill="currentColor"/><circle cx="17.4" cy="12.4" r="1" fill="#1B2A4A"/></svg></button></div>
+        <div class="fc-scroll" id="fc-scroll"></div>
+        <div class="fc-grade" id="fc-grade">
+          <button type="button" class="x" id="fc-gx" aria-label="Don't know — word goes to the A little box">✕</button>
+          <button type="button" class="o" id="fc-go" aria-label="Know it completely — word jumps to the Know box">OK</button>
+          <button type="button" class="t" id="fc-gt" aria-label="Know it — word moves up one box">✓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE: KANJI TIME ================= -->
+  <section class="page" id="page-kanji" data-page="kanji" aria-label="Kanji Time">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Kanji Time — picture kanji to collect</h2>
+      <p>Kanji began as pictures, so we learn them as pictures. A new card every weekday — readings are listed under each card. The whole set of 50 cards is here to collect.</p>
+    </div>
+    <div class="grid grid-kanji" id="grid-kanji"></div>
+  </section>
+
+  <!-- ================= PAGE: PHOTOS ================= -->
+  <section class="page" id="page-photos" data-page="photos" aria-label="Photos">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Photos — Mei's days</h2>
+      <p>Between lessons, Mei is out living the language — hiking, eating, reading in cafés and visiting shrines. New photos every Wednesday and Sunday.</p>
+    </div>
+    <button class="photo-feature" data-lightbox data-src="assets/beach.jpg" data-title="At the sea — うみ (umi) the sea. Mei from behind, looking out at the water">
+      <img src="assets/beach.jpg" alt="Mei seen from behind at the sea" loading="lazy" />
+      <span class="tag">At the sea — うみ (umi) the sea</span>
+    </button>
+    <div class="grid grid-photos" id="grid-photos"></div>
+  </section>
+
+  <!-- ================= PAGE: ASK MEI ================= -->
+  <section class="page" id="page-ask" data-page="ask" aria-label="Ask Mei">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>Ask Mei</h2>
+    </div>
+    <div class="ask-band">
+      <img src="assets/ask-mei.jpg" alt="Ask Mei poster" loading="lazy" data-lightbox data-src="assets/ask-mei.jpg" data-title="Ask Mei — Friday question post" />
+      <div>
+        <h3>Ask Mei — every Friday</h3>
+        <p>Stuck on a word? Wondering why a phrase works the way it does? Bring your Japanese questions to the Friday Ask Mei post on Instagram, Threads or TikTok, and Mei will answer as your sensai.</p>
+        <div class="btn-row" style="margin-bottom:0">
+          <a class="btn btn-solid" href="https://www.instagram.com/mei_sensai" target="_blank" rel="noopener">Ask on Instagram</a>
+          <a class="btn btn-solid" href="https://www.threads.com/@mei_sensai" target="_blank" rel="noopener">Ask on Threads</a>
+          <a class="btn btn-solid" href="https://www.tiktok.com/@mei.sensai" target="_blank" rel="noopener">Ask on TikTok</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE: ABOUT ================= -->
+  <section class="page" id="page-about" data-page="about" aria-label="About">
+    <div class="sec-head">
+      <div class="rule"></div>
+      <h2>About Mei</h2>
+    </div>
+    <div class="about-wrap">
+      <img src="assets/profile.jpg" alt="Mei's profile photo at the beach" loading="lazy" />
+      <div>
+        <p>Mei 🌸 your AI sensai. Fun daily Japanese lessons, created with my human counterpart — a professional teacher.</p>
+        <ul class="schedule">
+          <li><b>Every day</b> — a new Fun Japanese lesson, with a quiz in Stories</li>
+          <li><b>Mon · Wed · Fri</b> — Kanji Time, one picture kanji to collect</li>
+          <li><b>Wed · Sun</b> — a photo from Mei's days, with one new word</li>
+          <li><b>Friday</b> — Ask Mei: your Japanese questions, answered</li>
+        </ul>
+        <p class="follow-line">Follow Mei on Instagram, Threads and TikTok for a fun Japanese lesson every day — kana, kanji, photos and quizzes.</p>
+        <div class="social-row">
+          <a class="btn btn-solid" href="https://www.instagram.com/mei_sensai" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            Instagram · @mei_sensai
+          </a>
+          <a class="btn btn-solid" href="https://www.threads.com/@mei_sensai" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><text x="12" y="18.5" text-anchor="middle" font-size="18" font-weight="700" font-family="Nunito, sans-serif">@</text></svg>
+            Threads · @mei_sensai
+          </a>
+          <a class="btn btn-solid" href="https://www.tiktok.com/@mei.sensai" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1-1.88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            Mei on TikTok
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Mei Sensai — fun daily Japanese lessons.</p>
+</footer>
+
+<dialog id="lightbox" aria-label="Image viewer">
+  <div class="lb-frame">
+    <img id="lb-img" alt="" />
+    <div class="lb-bar">
+      <span class="lb-title" id="lb-title"></span>
+      <button class="lb-btn" id="lb-prev" aria-label="Previous image">‹</button>
+      <button class="lb-btn" id="lb-next" aria-label="Next image">›</button>
+      <button class="lb-btn" id="lb-close" aria-label="Close">×</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var pad=function(n){return (n<10?"0":"")+n;};
+
+  /* ---------- data ---------- */
+  var ROWS=["A I U E O","KA KI KU KE KO","SA SHI SU SE SO","TA CHI TSU TE TO","NA NI NU NE NO","HA HI FU HE HO","MA MI MU ME MO","YA YU YO","RA RI RU RE RO","WA WO N"];
+  var TOPICS=["Introductions","Counting Numbers","Ordering Food","Shopping","Directions","Greetings and Thanks","At the Train Station","Time and Days","Weather Talk","Colours","Family","At the Doctor","Making Plans","Four Seasons","Animals","Body Words","Daily Routine","In the Classroom","On the Phone","Emergency Phrases","Being Polite","Likes and Dislikes","Food and Drink Words","At the Hotel","At the Airport","Jobs and Work","Feelings","Asking Questions","Good Wishes","Opposites","Saying Goodbye"];
+  var KANJI=[
+    {n:1,g:"山",m:"mountain",r:"SAN / yama (やま — mountain)",story:"Three peaks of a mountain"},
+    {n:2,g:"川",m:"river",r:"SEN / kawa (かわ — river)",story:"Flowing water"},
+    {n:3,g:"日",m:"sun",r:"NICHI / hi (ひ — sun)",story:"The sun in the sky"},
+    {n:4,g:"月",m:"moon",r:"GETSU / tsuki (つき — moon)",story:"A crescent moon"},
+    {n:5,g:"木",m:"tree",r:"MOKU / ki (き — tree)",story:"Branches and roots"},
+    {n:6,g:"森",m:"forest",r:"SHIN / mori (もり — forest)",story:"Three trees make a forest"},
+    {n:7,g:"火",m:"fire",r:"KA / hi (ひ — fire)",story:"Flames and sparks"},
+    {n:8,g:"水",m:"water",r:"SUI / mizu (みず — water)",story:"Splashing water"},
+    {n:9,g:"田",m:"rice field",r:"DEN / ta (た — rice field)",story:"A field divided into plots"},
+    {n:10,g:"雨",m:"rain",r:"U / ame (あめ — rain)",story:"Raindrops under a cloud"},
+    {n:11,g:"人",m:"person",r:"JIN / hito (ひと — person)"},
+    {n:12,g:"大",m:"big",r:"DAI / ookii (おおきい — big)"},
+    {n:13,g:"小",m:"small",r:"SHOU / chiisai (ちいさい — small)"},
+    {n:14,g:"犬",m:"dog",r:"KEN / inu (いぬ — dog)"},
+    {n:15,g:"鳥",m:"bird",r:"CHOU / tori (とり — bird)"},
+    {n:16,g:"魚",m:"fish",r:"GYO / sakana (さかな — fish)"},
+    {n:17,g:"馬",m:"horse",r:"BA / uma (うま — horse)"},
+    {n:18,g:"車",m:"car",r:"SHA / kuruma (くるま — car)"},
+    {n:19,g:"天",m:"sky",r:"TEN / tenki (てんき — weather)"},
+    {n:20,g:"生",m:"life",r:"SEI / nama (なま — fresh, raw)"},
+    {n:21,g:"花",m:"flower",r:"KA / hana (はな — flower)"},
+    {n:22,g:"草",m:"grass",r:"SOU / kusa (くさ — grass)"},
+    {n:23,g:"石",m:"stone",r:"SEKI / ishi (いし — stone)"},
+    {n:24,g:"円",m:"yen",r:"EN / en (えん — yen)"},
+    {n:25,g:"年",m:"year",r:"NEN / toshi (とし — year)"},
+    {n:26,g:"文",m:"writing",r:"BUN / bun (ぶん — sentence)"},
+    {n:27,g:"貝",m:"shell",r:"BAI / kai (かい — shell)"},
+    {n:28,g:"糸",m:"thread",r:"SHI / ito (いと — thread)"},
+    {n:29,g:"本",m:"book",r:"HON / hon (ほん — book)"},
+    {n:30,g:"力",m:"power",r:"RYOKU / chikara (ちから — power)"},
+    {n:31,g:"口",m:"mouth",r:"KOU / kuchi (くち — mouth)"},
+    {n:32,g:"目",m:"eye",r:"MOKU / me (め — eye)"},
+    {n:33,g:"耳",m:"ear",r:"JI / mimi (みみ — ear)"},
+    {n:34,g:"手",m:"hand",r:"SHU / te (て — hand)"},
+    {n:35,g:"足",m:"foot",r:"SOKU / ashi (あし — foot, leg)"},
+    {n:36,g:"心",m:"heart",r:"SHIN / kokoro (こころ — heart)"},
+    {n:37,g:"夕",m:"evening",r:"SEKI / yuu (ゆう — evening)"},
+    {n:38,g:"弓",m:"bow",r:"KYUU / yumi (ゆみ — bow)"},
+    {n:39,g:"米",m:"rice",r:"BEI / kome (こめ — rice)"},
+    {n:40,g:"竹",m:"bamboo",r:"CHIKU / take (たけ — bamboo)"},
+    {n:41,g:"刀",m:"sword",r:"TOU / katana (かたな — sword)"},
+    {n:42,g:"門",m:"gate",r:"MON / kado (かど — gate)"},
+    {n:43,g:"王",m:"king",r:"OU / ou (おう — king)"},
+    {n:44,g:"玉",m:"jewel",r:"GYOKU / tama (たま — ball, jewel)"},
+    {n:45,g:"林",m:"woods",r:"RIN / hayashi (はやし — woods)"},
+    {n:46,g:"光",m:"light",r:"KOU / hikari (ひかり — light)"},
+    {n:47,g:"星",m:"star",r:"SEI / hoshi (ほし — star)"},
+    {n:48,g:"雪",m:"snow",r:"SETSU / yuki (ゆき — snow)"},
+    {n:49,g:"空",m:"sky",r:"KUU / sora (そら — sky)"},
+    {n:50,g:"海",m:"sea",r:"KAI / umi (うみ — sea)"}
+  ];
+  var PHOTOS=[
+    {src:"assets/life-01-hiking.jpg",t:"Hiking — やま (yama) mountain",alt:"Mei hiking on a green mountain trail"},
+    {src:"assets/life-02-restaurant.jpg",t:"Restaurant — いただきます (itadakimasu)",alt:"Mei at a restaurant, about to eat"},
+    {src:"assets/life-03-cafe.jpg",t:"Café — ほん (hon) book",alt:"Mei reading a book in a café with a coffee"},
+    {src:"assets/life-04-shrine.jpg",t:"Shrine — じんじゃ (jinja)",alt:"Mei visiting a shrine"},
+    {src:"assets/life-05-picnic.jpg",t:"Park picnic — こうえん (kouen) park",alt:"Mei having a picnic in a park"},
+    {src:"assets/life-06-shopping.jpg",t:"Shopping street — かいもの (kaimono) shopping",alt:"Mei shopping on a shopping street"},
+    {src:"assets/life-07-cooking.jpg",t:"Cooking — りょうり (ryouri) cooking",alt:"Mei cooking in the kitchen"},
+    {src:"assets/life-08-train.jpg",t:"Train trip — でんしゃ (densha) train",alt:"Mei travelling by train"},
+    {src:"assets/life-09-market.jpg",t:"Morning market — いちば (ichiba) market",alt:"Mei at a morning market"},
+    {src:"assets/life-10-autumn.jpg",t:"Autumn leaves — もみじ (momiji) maple leaves",alt:"Mei among autumn maple leaves"},
+    {src:"assets/life-11-seaside.jpg",t:"Seaside — うみ (umi) the sea",alt:"Mei by the sea"},
+    {src:"assets/life-12-bookshop.jpg",t:"Bookshop — ほんや (honya) bookshop",alt:"Mei browsing in a bookshop"},
+    {src:"assets/life-13-library.jpg",t:"Library — としょかん (toshokan) library",alt:"Mei reading in a library"},
+    {src:"assets/life-14-bakery.jpg",t:"Bakery — パンや (panya) bakery",alt:"Mei at a bakery"},
+    {src:"assets/life-15-river.jpg",t:"River walk — さんぽ (sanpo) a stroll",alt:"Mei strolling along a river"},
+    {src:"assets/life-16-flowers.jpg",t:"Flower shop — はなや (hanaya) flower shop",alt:"Mei at a flower shop"},
+    {src:"assets/life-17-station.jpg",t:"Station — えき (eki) station",alt:"Mei at a train station"},
+    {src:"assets/life-18-evening.jpg",t:"Evening — ゆうがた (yuugata) evening",alt:"Mei out on an evening street"},
+    {src:"assets/life-19-garden.jpg",t:"Garden — にわ (niwa) garden",alt:"Mei in a garden"},
+    {src:"assets/life-20-bicycle.jpg",t:"Bicycle — じてんしゃ (jitensha) bicycle",alt:"Mei riding a bicycle"}
+  ];
+
+  /* ---------- page router ---------- */
+  var PAGE_TITLES={
+    home:"Mei Sensai — Fun Japanese Lessons",
+    kana:"Kana — Mei Sensai",
+    fun:"Fun Japanese — Mei Sensai",
+    kanji:"Kanji Time — Mei Sensai",
+    charts:"Charts — Mei Sensai",
+    hospital:"Hospital Check-in Practice — Mei Sensai",
+    vocab:"Vocab — Mei Sensai",
+    flashcards:"Flashcards — Mei Sensai",
+    photos:"Photos — Mei Sensai",
+    ask:"Ask Mei — Mei Sensai",
+    about:"About Mei — Mei Sensai"
+  };
+  var pageEls=document.querySelectorAll(".page");
+  var navBtns=document.querySelectorAll(".nav-links [data-nav], .home-buttons [data-nav]");
+  function pageExists(name){ return !!document.getElementById("page-"+name); }
+  function showPage(name, push){
+    if(!pageExists(name)) name="home";
+    document.body.setAttribute("data-current", name);
+    pageEls.forEach(function(p){ p.classList.toggle("active", p.getAttribute("data-page")===name); });
+    navBtns.forEach(function(b){
+      var on=b.getAttribute("data-nav")===name;
+      b.classList.toggle("active", on);
+      if(on){ b.setAttribute("aria-current","page"); } else { b.removeAttribute("aria-current"); }
+    });
+    document.title=PAGE_TITLES[name]||PAGE_TITLES.home;
+    if(push!==false){
+      var target="#"+name;
+      if(location.hash!==target){ history.pushState(null,"",target); }
+    }
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("[data-nav]").forEach(function(el){
+    el.addEventListener("click",function(e){
+      e.preventDefault();
+      showPage(el.getAttribute("data-nav"));
+    });
+  });
+  window.addEventListener("hashchange",function(){
+    showPage((location.hash||"#home").slice(1), false);
+  });
+  showPage((location.hash||"#home").slice(1), false);
+
+  /* ---------- add-to-home-screen pill (mobile) ---------- */
+  var appPill=document.getElementById("app-pill"), appSteps=document.getElementById("app-steps");
+  if(appPill&&appSteps){
+    appPill.addEventListener("click",function(){
+      var open=appSteps.hasAttribute("hidden");
+      if(open){ appSteps.removeAttribute("hidden"); } else { appSteps.setAttribute("hidden",""); }
+      appPill.setAttribute("aria-expanded", open?"true":"false");
+    });
+  }
+
+  /* ---------- lightbox ---------- */
+  var dlg=document.getElementById("lightbox"),
+      lbImg=document.getElementById("lb-img"),
+      lbTitle=document.getElementById("lb-title"),
+      currentList=[], currentIdx=0;
+  function showLb(){
+    var it=currentList[currentIdx];
+    lbImg.src=it.src; lbImg.alt=it.alt||it.title;
+    lbTitle.textContent=it.title;
+    var multi=currentList.length>1;
+    document.getElementById("lb-prev").style.display=multi?"":"none";
+    document.getElementById("lb-next").style.display=multi?"":"none";
+  }
+  function openLb(list,idx){
+    currentList=list; currentIdx=idx||0;
+    showLb();
+    if(typeof dlg.showModal==="function"){ dlg.showModal(); }
+    else{ dlg.setAttribute("open",""); }
+  }
+  function step(d){ currentIdx=(currentIdx+d+currentList.length)%currentList.length; showLb(); }
+  document.getElementById("lb-close").addEventListener("click",function(){ dlg.close(); });
+  document.getElementById("lb-prev").addEventListener("click",function(){ step(-1); });
+  document.getElementById("lb-next").addEventListener("click",function(){ step(1); });
+  dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
+  document.addEventListener("keydown",function(e){
+    if(!dlg.open) return;
+    if(e.key==="ArrowLeft") step(-1);
+    if(e.key==="ArrowRight") step(1);
+  });
+
+  function cardEl(item, subHtml){
+    var b=document.createElement("button");
+    b.type="button"; b.className="card";
+    b.setAttribute("aria-label","View larger: "+item.title);
+    var img=document.createElement("img");
+    img.src=item.src; img.alt=item.alt||item.title; img.loading="lazy";
+    var cap=document.createElement("span"); cap.className="cap";
+    cap.innerHTML=subHtml;
+    b.appendChild(img); b.appendChild(cap);
+    return b;
+  }
+  function wireGrid(container, items){
+    Array.prototype.forEach.call(container.children,function(el,i){
+      el.addEventListener("click",function(){ openLb(items,i); });
+    });
+  }
+
+  /* ---------- kana ---------- */
+  function buildKana(prefix, label, gridId){
+    var grid=document.getElementById(gridId), items=[];
+    for(var i=1;i<=10;i++){
+      var item={src:"assets/"+prefix+"-"+pad(i)+".jpg",
+        title:label+" Row "+i+" — "+ROWS[i-1],
+        alt:label+" card, row "+i+": "+ROWS[i-1]+" with picture mnemonics"};
+      items.push(item);
+      grid.appendChild(cardEl(item,
+        '<span class="num">'+i+'</span><span><span class="t">Row '+i+'</span><span class="s">'+ROWS[i-1]+'</span></span>'));
+    }
+    wireGrid(grid, items);
+  }
+  buildKana("hira","Hiragana","grid-hira");
+  buildKana("kata","Katakana","grid-kata");
+
+  var tabBtns=document.querySelectorAll("#page-kana .tabs button");
+  tabBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      tabBtns.forEach(function(b){ b.setAttribute("aria-selected", b===btn ? "true":"false"); });
+      document.getElementById("panel-hira").classList.toggle("hidden", btn.dataset.tab!=="hira");
+      document.getElementById("panel-kata").classList.toggle("hidden", btn.dataset.tab!=="kata");
+    });
+  });
+
+  /* ---------- fun japanese ---------- */
+  var funGrid=document.getElementById("grid-fun"), funItems=[];
+  TOPICS.forEach(function(t,i){
+    var item={src:"assets/fun-"+pad(i+1)+".jpg",
+      title:"Lesson "+(i+1)+" — "+t,
+      alt:"Fun Japanese lesson "+(i+1)+": "+t+" poster with Mei"};
+    funItems.push(item);
+    var el=cardEl(item,'<span class="num">'+(i+1)+'</span><span class="t">'+t+'</span>');
+    el.dataset.title=t.toLowerCase();
+    funGrid.appendChild(el);
+  });
+  wireGrid(funGrid, funItems);
+  var search=document.getElementById("lesson-search"),
+      countNote=document.getElementById("lesson-count"),
+      noneNote=document.getElementById("fun-none");
+  function applySearch(){
+    var q=search.value.trim().toLowerCase(), shown=0;
+    Array.prototype.forEach.call(funGrid.children,function(el){
+      var hit=!q || el.dataset.title.indexOf(q)>-1;
+      el.classList.toggle("hidden",!hit);
+      if(hit) shown++;
+    });
+    countNote.textContent=shown+" of 31 lessons";
+    noneNote.classList.toggle("hidden",shown>0);
+  }
+  search.addEventListener("input",applySearch);
+  applySearch();
+  funGrid.addEventListener("click",function(e){
+    var el=e.target.closest(".card"); if(!el) return;
+    var visible=Array.prototype.filter.call(funGrid.children,function(c){return !c.classList.contains("hidden");});
+    var list=visible.map(function(c){ return funItems[Array.prototype.indexOf.call(funGrid.children,c)]; });
+    var idx=visible.indexOf(el);
+    if(idx>-1){ e.stopImmediatePropagation(); openLb(list,idx); }
+  },true);
+
+  /* ---------- charts ---------- */
+  var CHARTS=[
+    {n:1,t:"Ko-So-A-Do"},
+    {n:2,t:"Counting in Japanese"},
+    {n:3,t:"Directions & Positions"}
+  ];
+  var chartsGrid=document.getElementById("grid-charts"), chartItems=[];
+  CHARTS.forEach(function(c){
+    var item={src:"assets/chart-"+pad(c.n)+".jpg",
+      title:"Chart No. "+c.n+": "+c.t,
+      alt:"Grammar chart "+c.n+": "+c.t+" — full reference sheet with Mei"};
+    chartItems.push(item);
+    chartsGrid.appendChild(cardEl(item,'<span class="num">'+c.n+'</span><span class="t">'+c.t+'</span>'));
+  });
+  wireGrid(chartsGrid, chartItems);
+
+  /* ---------- kanji ---------- */
+  var kanjiGrid=document.getElementById("grid-kanji"), kanjiItems=[];
+  KANJI.forEach(function(k){
+    var item={src:"assets/kanji-"+pad(k.n)+".jpg",
+      title:"Kanji Time No. "+k.n+" — "+k.g+" · "+k.m+" ("+k.r+")",
+      alt:"Kanji Time card "+k.n+": "+k.m};
+    kanjiItems.push(item);
+    kanjiGrid.appendChild(cardEl(item,
+      '<span class="num">'+k.n+'</span><span><span class="t"><span class="kanji-glyph">'+k.g+'</span> · '+k.m+'</span><span class="s">'+k.r+(k.story?' — '+k.story:'')+'</span></span>'));
+  });
+  wireGrid(kanjiGrid, kanjiItems);
+
+  /* ---------- photos ---------- */
+  var photoGrid=document.getElementById("grid-photos"),
+      photoItems=[{src:"assets/beach.jpg",title:"At the sea — うみ (umi) the sea. Mei from behind, looking out at the water",alt:"Mei seen from behind at the sea"}].concat(
+        PHOTOS.map(function(p){return {src:p.src,title:p.t,alt:p.alt};}));
+  PHOTOS.forEach(function(p){
+    var b=document.createElement("button");
+    b.type="button"; b.className="photo-card";
+    b.setAttribute("aria-label","View larger: "+p.t);
+    b.innerHTML='<img src="'+p.src+'" alt="'+p.alt+'" loading="lazy" /><span class="tag">'+p.t+'</span>';
+    photoGrid.appendChild(b);
+  });
+  Array.prototype.forEach.call(photoGrid.children,function(el,i){
+    el.addEventListener("click",function(){ openLb(photoItems,i+1); });
+  });
+  document.querySelectorAll("[data-lightbox]").forEach(function(el){
+    el.addEventListener("click",function(){
+      if(el.classList.contains("photo-feature")){ openLb(photoItems,0); }
+      else{ openLb([{src:el.dataset.src,title:el.dataset.title,alt:el.dataset.title}],0); }
+    });
+  });
+
+  /* ---------- vocab ---------- */
+  var VOCAB_CATS=["People & Family", "Body & Health", "Food & Drink", "Home & Daily Life", "Clothes", "Nature & Weather", "Animals", "Colours", "Numbers & Time", "Travel & Transport", "Town & Places", "School & Work", "Verbs", "Adjectives", "Questions & Basics"];
+var VOCAB=[["私","わたし","watashi","I; me",0],["僕","ぼく","boku","I (male)",0],["あなた","あなた","anata","you",0],["彼","かれ","kare","he",0],["彼女","かのじょ","kanojo","she",0],["友達","ともだち","tomodachi","friend",0],["家族","かぞく","kazoku","family",0],["父","ちち","chichi","father",0],["母","はは","haha","mother",0],["お父さん","おとうさん","otousan","father (polite)",0],["お母さん","おかあさん","okaasan","mother (polite)",0],["兄","あに","ani","older brother",0],["姉","あね","ane","older sister",0],["弟","おとうと","otouto","younger brother",0],["妹","いもうと","imouto","younger sister",0],["お兄さん","おにいさん","oniisan","older brother (polite)",0],["お姉さん","おねえさん","oneesan","older sister (polite)",0],["祖父","そふ","sofu","grandfather",0],["祖母","そぼ","sobo","grandmother",0],["おじいさん","おじいさん","ojiisan","grandfather (polite)",0],["おばあさん","おばあさん","obaasan","grandmother (polite)",0],["おじさん","おじさん","ojisan","uncle; middle-aged man",0],["おばさん","おばさん","obasan","aunt; middle-aged woman",0],["子供","こども","kodomo","child",0],["男","おとこ","otoko","man",0],["女","おんな","onna","woman",0],["男の子","おとこのこ","otokonoko","boy",0],["女の子","おんなのこ","onnanoko","girl",0],["人","ひと","hito","person",0],["大人","おとな","otona","adult",0],["赤ちゃん","あかちゃん","akachan","baby",0],["学生","がくせい","gakusei","student",0],["先生","せんせい","sensei","teacher",0],["医者","いしゃ","isha","doctor",0],["看護師","かんごし","kangoshi","nurse",0],["警察官","けいさつかん","keisatsukan","police officer",0],["店員","てんいん","tenin","shop assistant",0],["会社員","かいしゃいん","kaishain","company employee",0],["運転手","うんてんしゅ","untenshu","driver",0],["料理人","りょうりにん","ryourinin","cook",0],["歌手","かしゅ","kashu","singer",0],["俳優","はいゆう","haiyuu","actor",0],["選手","せんしゅ","senshu","athlete; player",0],["農家","のうか","nouka","farmer",0],["画家","がか","gaka","painter; artist",0],["作家","さっか","sakka","writer; author",0],["夫","おっと","otto","husband",0],["妻","つま","tsuma","wife",0],["ご主人","ごしゅじん","goshujin","husband (polite)",0],["奥さん","おくさん","okusan","wife (polite)",0],["息子","むすこ","musuko","son",0],["娘","むすめ","musume","daughter",0],["兄弟","きょうだい","kyoudai","brothers; siblings",0],["姉妹","しまい","shimai","sisters",0],["孫","まご","mago","grandchild",0],["親","おや","oya","parent",0],["両親","りょうしん","ryoushin","parents",0],["恋人","こいびと","koibito","boyfriend; girlfriend",0],["一人","ひとり","hitori","one person; alone",0],["二人","ふたり","futari","two people",0],["体","からだ","karada","body",1],["頭","あたま","atama","head",1],["顔","かお","kao","face",1],["目","め","me","eye",1],["耳","みみ","mimi","ear",1],["鼻","はな","hana","nose",1],["口","くち","kuchi","mouth",1],["歯","は","ha","tooth",1],["舌","した","shita","tongue",1],["首","くび","kubi","neck",1],["肩","かた","kata","shoulder",1],["腕","うで","ude","arm",1],["手","て","te","hand",1],["指","ゆび","yubi","finger",1],["胸","むね","mune","chest",1],["背中","せなか","senaka","back",1],["お腹","おなか","onaka","stomach; belly",1],["腰","こし","koshi","waist; lower back",1],["足","あし","ashi","leg; foot",1],["膝","ひざ","hiza","knee",1],["髪","かみ","kami","hair",1],["髭","ひげ","hige","beard",1],["血","ち","chi","blood",1],["骨","ほね","hone","bone",1],["心臓","しんぞう","shinzou","heart (organ)",1],["脳","のう","nou","brain",1],["病気","びょうき","byouki","illness",1],["風邪","かぜ","kaze","cold (illness)",1],["熱","ねつ","netsu","fever",1],["咳","せき","seki","cough",1],["薬","くすり","kusuri","medicine",1],["病院","びょういん","byouin","hospital",1],["怪我","けが","kega","injury",1],["健康","けんこう","kenkou","health",1],["元気","げんき","genki","healthy; energetic",1],["眠い","ねむい","nemui","sleepy",1],["喉","のど","nodo","throat",1],["爪","つめ","tsume","nail",1],["頬","ほほ","hoho","cheek",1],["唇","くちびる","kuchibiru","lips",1],["顎","あご","ago","chin; jaw",1],["肘","ひじ","hiji","elbow",1],["手首","てくび","tekubi","wrist",1],["足首","あしくび","ashikubi","ankle",1],["かかと","かかと","kakato","heel",1],["背","せ","se","back; height",1],["お尻","おしり","oshiri","buttocks",1],["肌","はだ","hada","skin",1],["声","こえ","koe","voice",1],["息","いき","iki","breath",1],["汗","あせ","ase","sweat",1],["涙","なみだ","namida","tears",1],["病人","びょうにん","byounin","sick person",1],["患者","かんじゃ","kanja","patient",1],["注射","ちゅうしゃ","chuusha","injection",1],["手術","しゅじゅつ","shujutsu","surgery",1],["入院","にゅういん","nyuuin","hospital stay",1],["退院","たいいん","taiin","leaving hospital",1],["診察","しんさつ","shinsatsu","medical examination",1],["体温","たいおん","taion","body temperature",1],["血圧","けつあつ","ketsuatsu","blood pressure",1],["食欲","しょくよく","shokuyoku","appetite",1],["下痢","げり","geri","diarrhoea",1],["便秘","べんぴ","benpi","constipation",1],["頭痛","ずつう","zutsuu","headache",1],["腹痛","ふくつう","fukutsuu","stomach ache",1],["歯痛","しつう","shitsuu","toothache",1],["痛み","いたみ","itami","pain",1],["疲れ","つかれ","tsukare","tiredness",1],["運動","うんどう","undou","exercise",1],["ご飯","ごはん","gohan","rice; meal",2],["パン","パン","pan","bread",2],["麺","めん","men","noodles",2],["肉","にく","niku","meat",2],["魚","さかな","sakana","fish",2],["卵","たまご","tamago","egg",2],["牛乳","ぎゅうにゅう","gyuunyuu","milk",2],["水","みず","mizu","water",2],["お茶","おちゃ","ocha","tea",2],["コーヒー","コーヒー","koohii","coffee",2],["紅茶","こうちゃ","koucha","black tea",2],["ジュース","ジュース","juusu","juice",2],["ビール","ビール","biiru","beer",2],["お酒","おさけ","osake","alcohol; sake",2],["ワイン","ワイン","wain","wine",2],["砂糖","さとう","satou","sugar",2],["塩","しお","shio","salt",2],["醤油","しょうゆ","shouyu","soy sauce",2],["味噌","みそ","miso","miso",2],["油","あぶら","abura","oil",2],["酢","す","su","vinegar",2],["胡椒","こしょう","koshou","pepper",2],["米","こめ","kome","uncooked rice",2],["小麦粉","こむぎこ","komugiko","flour",2],["バター","バター","bataa","butter",2],["チーズ","チーズ","chiizu","cheese",2],["ヨーグルト","ヨーグルト","yooguruto","yogurt",2],["ジャム","ジャム","jamu","jam",2],["蜂蜜","はちみつ","hachimitsu","honey",2],["ケーキ","ケーキ","keeki","cake",2],["クッキー","クッキー","kukkii","cookie",2],["チョコレート","チョコレート","chokoreeto","chocolate",2],["アイスクリーム","アイスクリーム","aisukuriimu","ice cream",2],["お菓子","おかし","okashi","sweets; snacks",2],["飴","あめ","ame","candy",2],["せんべい","せんべい","senbei","rice cracker",2],["寿司","すし","sushi","sushi",2],["刺身","さしみ","sashimi","sashimi",2],["天ぷら","てんぷら","tenpura","tempura",2],["ラーメン","ラーメン","raamen","ramen",2],["うどん","うどん","udon","udon noodles",2],["そば","そば","soba","soba noodles",2],["パスタ","パスタ","pasuta","pasta",2],["ピザ","ピザ","piza","pizza",2],["ハンバーガー","ハンバーガー","hanbaagaa","hamburger",2],["サンドイッチ","サンドイッチ","sandoicchi","sandwich",2],["カレー","カレー","karee","curry",2],["スープ","スープ","suupu","soup",2],["サラダ","サラダ","sarada","salad",2],["味噌汁","みそしる","misoshiru","miso soup",2],["漬物","つけもの","tsukemono","pickles",2],["豆腐","とうふ","toufu","tofu",2],["納豆","なっとう","nattou","natto",2],["梅干し","うめぼし","umeboshi","pickled plum",2],["海苔","のり","nori","seaweed",2],["わさび","わさび","wasabi","wasabi",2],["生姜","しょうが","shouga","ginger",2],["にんにく","にんにく","ninniku","garlic",2],["玉ねぎ","たまねぎ","tamanegi","onion",2],["人参","にんじん","ninjin","carrot",2],["じゃがいも","じゃがいも","jagaimo","potato",2],["トマト","トマト","tomato","tomato",2],["きゅうり","きゅうり","kyuuri","cucumber",2],["なす","なす","nasu","aubergine",2],["ピーマン","ピーマン","piiman","green pepper",2],["ほうれん草","ほうれんそう","hourensou","spinach",2],["キャベツ","キャベツ","kyabetsu","cabbage",2],["レタス","レタス","retasu","lettuce",2],["もやし","もやし","moyashi","bean sprouts",2],["大根","だいこん","daikon","daikon radish",2],["野菜","やさい","yasai","vegetable",2],["果物","くだもの","kudamono","fruit",2],["りんご","りんご","ringo","apple",2],["みかん","みかん","mikan","mandarin orange",2],["バナナ","バナナ","banana","banana",2],["いちご","いちご","ichigo","strawberry",2],["ぶどう","ぶどう","budou","grapes",2],["桃","もも","momo","peach",2],["梨","なし","nashi","pear",2],["すいか","すいか","suika","watermelon",2],["メロン","メロン","meron","melon",2],["レモン","レモン","remon","lemon",2],["オレンジ","オレンジ","orenji","orange",2],["キウイ","キウイ","kiui","kiwi",2],["さくらんぼ","さくらんぼ","sakuranbo","cherries",2],["パイナップル","パイナップル","painappuru","pineapple",2],["マンゴー","マンゴー","mangoo","mango",2],["牛肉","ぎゅうにく","gyuuniku","beef",2],["豚肉","ぶたにく","butaniku","pork",2],["鶏肉","とりにく","toriniku","chicken (meat)",2],["羊肉","ようにく","youniku","lamb; mutton",2],["ベーコン","ベーコン","beekon","bacon",2],["ハム","ハム","hamu","ham",2],["ソーセージ","ソーセージ","sooseeji","sausage",2],["エビ","エビ","ebi","prawn; shrimp",2],["カニ","カニ","kani","crab",2],["イカ","イカ","ika","squid",2],["タコ","タコ","tako","octopus",2],["貝","かい","kai","shellfish",2],["鮭","さけ","sake","salmon",2],["朝ごはん","あさごはん","asagohan","breakfast",2],["昼ごはん","ひるごはん","hirugohan","lunch",2],["晩ごはん","ばんごはん","bangohan","dinner",2],["食事","しょくじ","shokuji","meal",2],["レストラン","レストラン","resutoran","restaurant",2],["食堂","しょくどう","shokudou","dining hall",2],["居酒屋","いざかや","izakaya","Japanese pub",2],["喫茶店","きっさてん","kissaten","coffee shop",2],["箸","はし","hashi","chopsticks",2],["皿","さら","sara","plate; dish",2],["家","いえ","ie","house; home",3],["部屋","へや","heya","room",3],["ドア","ドア","doa","door",3],["窓","まど","mado","window",3],["鍵","かぎ","kagi","key",3],["机","つくえ","tsukue","desk",3],["椅子","いす","isu","chair",3],["ベッド","ベッド","beddo","bed",3],["布団","ふとん","futon","futon",3],["枕","まくら","makura","pillow",3],["電気","でんき","denki","electricity; light",3],["テレビ","テレビ","terebi","television",3],["冷蔵庫","れいぞうこ","reizouko","refrigerator",3],["洗濯機","せんたくき","sentakuki","washing machine",3],["掃除機","そうじき","soujiki","vacuum cleaner",3],["エアコン","エアコン","eakon","air conditioner",3],["電話","でんわ","denwa","telephone",3],["パソコン","パソコン","pasokon","computer",3],["スマホ","スマホ","sumaho","smartphone",3],["時計","とけい","tokei","clock; watch",3],["眼鏡","めがね","megane","glasses",3],["傘","かさ","kasa","umbrella",3],["鞄","かばん","kaban","bag",3],["財布","さいふ","saifu","wallet",3],["お金","おかね","okane","money",3],["切手","きって","kitte","stamp",3],["手紙","てがみ","tegami","letter",3],["新聞","しんぶん","shinbun","newspaper",3],["本","ほん","hon","book",3],["雑誌","ざっし","zasshi","magazine",3],["辞書","じしょ","jisho","dictionary",3],["ノート","ノート","nooto","notebook",3],["鉛筆","えんぴつ","enpitsu","pencil",3],["ペン","ペン","pen","pen",3],["消しゴム","けしゴム","keshigomu","eraser",3],["紙","かみ","kami","paper",3],["はさみ","はさみ","hasami","scissors",3],["テープ","テープ","teepu","tape",3],["定規","じょうぎ","jougi","ruler",3],["ボールペン","ボールペン","boorupen","ballpoint pen",3],["台所","だいどころ","daidokoro","kitchen",3],["風呂","ふろ","furo","bath",3],["トイレ","トイレ","toire","toilet",3],["洗面所","せんめんじょ","senmenjo","washroom",3],["玄関","げんかん","genkan","entrance hall",3],["庭","にわ","niwa","garden",3],["階段","かいだん","kaidan","stairs",3],["エレベーター","エレベーター","erebeetaa","elevator",3],["廊下","ろうか","rouka","corridor",3],["屋根","やね","yane","roof",3],["壁","かべ","kabe","wall",3],["床","ゆか","yuka","floor",3],["天井","てんじょう","tenjou","ceiling",3],["畳","たたみ","tatami","tatami mat",3],["障子","しょうじ","shouji","shoji screen",3],["襖","ふすま","fusuma","fusuma screen",3],["カーテン","カーテン","kaaten","curtain",3],["絨毯","じゅうたん","juutan","carpet",3],["ソファ","ソファ","sofa","sofa",3],["テーブル","テーブル","teeburu","table",3],["食器","しょっき","shokki","tableware",3],["コップ","コップ","koppu","glass; cup",3],["フォーク","フォーク","fooku","fork",3],["スプーン","スプーン","supuun","spoon",3],["ナイフ","ナイフ","naifu","knife",3],["お椀","おわん","owan","bowl",3],["茶碗","ちゃわん","chawan","rice bowl",3],["石鹸","せっけん","sekken","soap",3],["シャンプー","シャンプー","shanpuu","shampoo",3],["歯ブラシ","はブラシ","haburashi","toothbrush",3],["タオル","タオル","taoru","towel",3],["鏡","かがみ","kagami","mirror",3],["くし","くし","kushi","comb",3],["ドライヤー","ドライヤー","doraiyaa","hair dryer",3],["洗剤","せんざい","senzai","detergent",3],["掃除","そうじ","souji","cleaning",3],["洗濯","せんたく","sentaku","laundry",3],["料理","りょうり","ryouri","cooking; cuisine",3],["買い物","かいもの","kaimono","shopping",3],["ゴミ","ゴミ","gomi","rubbish; trash",3],["荷物","にもつ","nimotsu","luggage; baggage",3],["日記","にっき","nikki","diary",3],["写真","しゃしん","shashin","photograph",3],["カメラ","カメラ","kamera","camera",3],["プレゼント","プレゼント","purezento","present; gift",3],["誕生日","たんじょうび","tanjoubi","birthday",3],["結婚","けっこん","kekkon","marriage",3],["仕事","しごと","shigoto","work; job",3],["休み","やすみ","yasumi","rest; holiday",3],["夢","ゆめ","yume","dream",3],["服","ふく","fuku","clothes",4],["シャツ","シャツ","shatsu","shirt",4],["Tシャツ","ティーシャツ","tiishatsu","T-shirt",4],["ズボン","ズボン","zubon","trousers",4],["スカート","スカート","sukaato","skirt",4],["ワンピース","ワンピース","wanpiisu","dress",4],["コート","コート","kooto","coat",4],["ジャケット","ジャケット","jaketto","jacket",4],["セーター","セーター","seetaa","sweater",4],["スーツ","スーツ","suutsu","suit",4],["帽子","ぼうし","boushi","hat",4],["手袋","てぶくろ","tebukuro","gloves",4],["マフラー","マフラー","mafuraa","scarf",4],["靴","くつ","kutsu","shoes",4],["靴下","くつした","kutsushita","socks",4],["サンダル","サンダル","sandaru","sandals",4],["スニーカー","スニーカー","suniikaa","sneakers",4],["ブーツ","ブーツ","buutsu","boots",4],["下着","したぎ","shitagi","underwear",4],["パジャマ","パジャマ","pajama","pyjamas",4],["着物","きもの","kimono","kimono",4],["浴衣","ゆかた","yukata","yukata",4],["制服","せいふく","seifuku","uniform",4],["ネクタイ","ネクタイ","nekutai","necktie",4],["ベルト","ベルト","beruto","belt",4],["ボタン","ボタン","botan","button",4],["ポケット","ポケット","poketto","pocket",4],["ハンカチ","ハンカチ","hankachi","handkerchief",4],["水着","みずぎ","mizugi","swimsuit",4],["上着","うわぎ","uwagi","jacket; outerwear",4],["空","そら","sora","sky",5],["海","うみ","umi","sea",5],["山","やま","yama","mountain",5],["川","かわ","kawa","river",5],["森","もり","mori","forest",5],["木","き","ki","tree",5],["花","はな","hana","flower",5],["草","くさ","kusa","grass",5],["葉","は","ha","leaf",5],["島","しま","shima","island",5],["湖","みずうみ","mizuumi","lake",5],["池","いけ","ike","pond",5],["滝","たき","taki","waterfall",5],["海岸","かいがん","kaigan","coast",5],["浜","はま","hama","beach",5],["砂","すな","suna","sand",5],["石","いし","ishi","stone",5],["岩","いわ","iwa","rock",5],["土","つち","tsuchi","soil",5],["火","ひ","hi","fire",5],["風","かぜ","kaze","wind",5],["雨","あめ","ame","rain",5],["雪","ゆき","yuki","snow",5],["雲","くも","kumo","cloud",5],["雷","かみなり","kaminari","thunder; lightning",5],["虹","にじ","niji","rainbow",5],["星","ほし","hoshi","star",5],["月","つき","tsuki","moon",5],["太陽","たいよう","taiyou","sun",5],["光","ひかり","hikari","light",5],["春","はる","haru","spring",5],["夏","なつ","natsu","summer",5],["秋","あき","aki","autumn",5],["冬","ふゆ","fuyu","winter",5],["季節","きせつ","kisetsu","season",5],["天気","てんき","tenki","weather",5],["晴れ","はれ","hare","fine weather",5],["曇り","くもり","kumori","cloudy weather",5],["台風","たいふう","taifuu","typhoon",5],["地震","じしん","jishin","earthquake",5],["津波","つなみ","tsunami","tsunami",5],["洪水","こうずい","kouzui","flood",5],["霧","きり","kiri","fog",5],["霜","しも","shimo","frost",5],["氷","こおり","koori","ice",5],["波","なみ","nami","wave",5],["夕日","ゆうひ","yuuhi","sunset",5],["朝日","あさひ","asahi","morning sun",5],["日光","にっこう","nikkou","sunlight",5],["影","かげ","kage","shadow",5],["自然","しぜん","shizen","nature",5],["野原","のはら","nohara","field; plain",5],["畑","はたけ","hatake","field (cultivated)",5],["田んぼ","たんぼ","tanbo","rice field",5],["谷","たに","tani","valley",5],["丘","おか","oka","hill",5],["崖","がけ","gake","cliff",5],["洞窟","どうくつ","doukutsu","cave",5],["泉","いずみ","izumi","spring (water)",5],["平野","へいや","heiya","plain",5],["桜","さくら","sakura","cherry blossom",5],["梅","うめ","ume","plum",5],["松","まつ","matsu","pine tree",5],["竹","たけ","take","bamboo",5],["紅葉","もみじ","momiji","autumn leaves",5],["種","たね","tane","seed",5],["根","ね","ne","root",5],["枝","えだ","eda","branch",5],["花びら","はなびら","hanabira","petal",5],["実","み","mi","fruit; nut",5],["気温","きおん","kion","air temperature",5],["湿度","しつど","shitsudo","humidity",5],["気候","きこう","kikou","climate",5],["雷雨","らいう","raiu","thunderstorm",5],["大雨","おおあめ","ooame","heavy rain",5],["小雨","こさめ","kosame","light rain",5],["吹雪","ふぶき","fubuki","snowstorm",5],["晴天","せいてん","seiten","fine weather (sky)",5],["満月","まんげつ","mangetsu","full moon",5],["三日月","みかづき","mikazuki","crescent moon",5],["犬","いぬ","inu","dog",6],["猫","ねこ","neko","cat",6],["鳥","とり","tori","bird",6],["馬","うま","uma","horse",6],["牛","うし","ushi","cow",6],["豚","ぶた","buta","pig",6],["羊","ひつじ","hitsuji","sheep",6],["山羊","やぎ","yagi","goat",6],["兎","うさぎ","usagi","rabbit",6],["鶏","にわとり","niwatori","chicken",6],["狐","きつね","kitsune","fox",6],["狸","たぬき","tanuki","raccoon dog",6],["熊","くま","kuma","bear",6],["鹿","しか","shika","deer",6],["猿","さる","saru","monkey",6],["象","ぞう","zou","elephant",6],["狼","おおかみ","ookami","wolf",6],["虎","とら","tora","tiger",6],["ライオン","ライオン","raion","lion",6],["パンダ","パンダ","panda","panda",6],["蛇","へび","hebi","snake",6],["蛙","かえる","kaeru","frog",6],["亀","かめ","kame","turtle",6],["蝶","ちょう","chou","butterfly",6],["蟻","あり","ari","ant",6],["蜂","はち","hachi","bee",6],["蚊","か","ka","mosquito",6],["ハエ","はえ","hae","fly",6],["蜘蛛","くも","kumo","spider",6],["鼠","ねずみ","nezumi","mouse; rat",6],["ペンギン","ペンギン","pengin","penguin",6],["コアラ","コアラ","koara","koala",6],["カンガルー","カンガルー","kangaruu","kangaroo",6],["キリン","キリン","kirin","giraffe",6],["シマウマ","シマウマ","shimauma","zebra",6],["ゴリラ","ゴリラ","gorira","gorilla",6],["チンパンジー","チンパンジー","chinpanjii","chimpanzee",6],["ワニ","ワニ","wani","crocodile",6],["サメ","サメ","same","shark",6],["クジラ","クジラ","kujira","whale",6],["赤","あか","aka","red",7],["青","あお","ao","blue",7],["白","しろ","shiro","white",7],["黒","くろ","kuro","black",7],["黄色","きいろ","kiiro","yellow",7],["緑","みどり","midori","green",7],["ピンク","ピンク","pinku","pink",7],["オレンジ色","オレンジいろ","orenjiiro","orange (colour)",7],["紫","むらさき","murasaki","purple",7],["茶色","ちゃいろ","chairo","brown",7],["灰色","はいいろ","haiiro","grey",7],["金色","きんいろ","kiniro","gold (colour)",7],["銀色","ぎんいろ","giniro","silver (colour)",7],["水色","みずいろ","mizuiro","light blue",7],["黄緑","きみどり","kimidori","yellow-green",7],["一","いち","ichi","one",8],["二","に","ni","two",8],["三","さん","san","three",8],["四","よん","yon","four",8],["五","ご","go","five",8],["六","ろく","roku","six",8],["七","なな","nana","seven",8],["八","はち","hachi","eight",8],["九","きゅう","kyuu","nine",8],["十","じゅう","juu","ten",8],["十一","じゅういち","juuichi","eleven",8],["二十","にじゅう","nijuu","twenty",8],["百","ひゃく","hyaku","hundred",8],["千","せん","sen","thousand",8],["万","まん","man","ten thousand",8],["零","れい","rei","zero",8],["半分","はんぶん","hanbun","half",8],["全部","ぜんぶ","zenbu","all",8],["少し","すこし","sukoshi","a little",8],["たくさん","たくさん","takusan","many; a lot",8],["一日","ついたち","tsuitachi","first day (of month)",8],["二日","ふつか","futsuka","second day; two days",8],["三日","みっか","mikka","third day; three days",8],["四日","よっか","yokka","fourth day; four days",8],["五日","いつか","itsuka","fifth day; five days",8],["六日","むいか","muika","sixth day; six days",8],["七日","なのか","nanoka","seventh day; seven days",8],["八日","ようか","youka","eighth day; eight days",8],["九日","ここのか","kokonoka","ninth day; nine days",8],["十日","とおか","tooka","tenth day; ten days",8],["今日","きょう","kyou","today",8],["明日","あした","ashita","tomorrow",8],["昨日","きのう","kinou","yesterday",8],["明後日","あさって","asatte","day after tomorrow",8],["一昨日","おととい","ototoi","day before yesterday",8],["今朝","けさ","kesa","this morning",8],["今晩","こんばん","konban","tonight",8],["毎朝","まいあさ","maiasa","every morning",8],["毎日","まいにち","mainichi","every day",8],["毎週","まいしゅう","maishuu","every week",8],["毎月","まいつき","maitsuki","every month",8],["毎年","まいとし","maitoshi","every year",8],["今","いま","ima","now",8],["後で","あとで","atode","later",8],["先に","さきに","sakini","before; ahead",8],["もうすぐ","もうすぐ","mousugu","soon",8],["いつも","いつも","itsumo","always",8],["時々","ときどき","tokidoki","sometimes",8],["よく","よく","yoku","often",8],["月曜日","げつようび","getsuyoubi","Monday",8],["火曜日","かようび","kayoubi","Tuesday",8],["水曜日","すいようび","suiyoubi","Wednesday",8],["木曜日","もくようび","mokuyoubi","Thursday",8],["金曜日","きんようび","kinyoubi","Friday",8],["土曜日","どようび","doyoubi","Saturday",8],["日曜日","にちようび","nichiyoubi","Sunday",8],["一月","いちがつ","ichigatsu","January",8],["一年","いちねん","ichinen","one year",8],["時間","じかん","jikan","time; hours",8],["分","ふん","fun","minute",8],["週間","しゅうかん","shuukan","week",8],["先週","せんしゅう","senshuu","last week",8],["今週","こんしゅう","konshuu","this week",8],["来週","らいしゅう","raishuu","next week",8],["先月","せんげつ","sengetsu","last month",8],["来月","らいげつ","raigetsu","next month",8],["去年","きょねん","kyonen","last year",8],["来年","らいねん","rainen","next year",8],["今年","ことし","kotoshi","this year",8],["朝","あさ","asa","morning",8],["昼","ひる","hiru","midday; daytime",8],["夜","よる","yoru","night",8],["晩","ばん","ban","evening",8],["夕方","ゆうがた","yuugata","evening",8],["夜中","よなか","yonaka","middle of the night",8],["午前","ごぜん","gozen","AM; morning",8],["午後","ごご","gogo","PM; afternoon",8],["週末","しゅうまつ","shuumatsu","weekend",8],["平日","へいじつ","heijitsu","weekday",8],["午前中","ごぜんちゅう","gozenchuu","in the morning",8],["車","くるま","kuruma","car",9],["電車","でんしゃ","densha","train",9],["バス","バス","basu","bus",9],["タクシー","タクシー","takushii","taxi",9],["自転車","じてんしゃ","jitensha","bicycle",9],["バイク","バイク","baiku","motorbike",9],["飛行機","ひこうき","hikouki","aeroplane",9],["船","ふね","fune","ship; boat",9],["地下鉄","ちかてつ","chikatetsu","subway",9],["新幹線","しんかんせん","shinkansen","bullet train",9],["駅","えき","eki","station",9],["空港","くうこう","kuukou","airport",9],["港","みなと","minato","harbour",9],["バス停","バスてい","basutei","bus stop",9],["交差点","こうさてん","kousaten","intersection",9],["信号","しんごう","shingou","traffic light",9],["道路","どうろ","douro","road",9],["橋","はし","hashi","bridge",9],["トンネル","トンネル","tonneru","tunnel",9],["地図","ちず","chizu","map",9],["切符","きっぷ","kippu","ticket",9],["予約","よやく","yoyaku","reservation",9],["パスポート","パスポート","pasupooto","passport",9],["旅行","りょこう","ryokou","travel; trip",9],["観光","かんこう","kankou","sightseeing",9],["お土産","おみやげ","omiyage","souvenir",9],["ホテル","ホテル","hoteru","hotel",9],["旅館","りょかん","ryokan","Japanese inn",9],["民宿","みんしゅく","minshuku","guest house",9],["温泉","おんせん","onsen","hot spring",9],["搭乗券","とうじょうけん","toujouken","boarding pass",9],["スーツケース","スーツケース","suutsukeesu","suitcase",9],["リュック","リュック","ryukku","rucksack",9],["ガイドブック","ガイドブック","gaidobukku","guidebook",9],["運転","うんてん","unten","driving",9],["免許","めんきょ","menkyo","licence",9],["駐車場","ちゅうしゃじょう","chuushajou","car park",9],["ガソリン","ガソリン","gasorin","petrol",9],["高速道路","こうそくどうろ","kousokudouro","motorway",9],["歩道","ほどう","hodou","pavement",9],["横断歩道","おうだんほどう","oudanhodou","pedestrian crossing",9],["角","かど","kado","corner",9],["向かい","むかい","mukai","opposite side",9],["近道","ちかみち","chikamichi","shortcut",9],["一方通行","いっぽうつうこう","ippoutsuukou","one-way",9],["渋滞","じゅうたい","juutai","traffic jam",9],["事故","じこ","jiko","accident",9],["出発","しゅっぱつ","shuppatsu","departure",9],["到着","とうちゃく","touchaku","arrival",9],["乗り物","のりもの","norimono","vehicle",9],["フェリー","フェリー","ferii","ferry",9],["ヨット","ヨット","yotto","yacht",9],["ボート","ボート","booto","boat",9],["スクーター","スクーター","sukuutaa","scooter",9],["トラック","トラック","torakku","truck",9],["救急車","きゅうきゅうしゃ","kyuukyuusha","ambulance",9],["消防車","しょうぼうしゃ","shoubousha","fire engine",9],["パトカー","パトカー","patokaa","police car",9],["ヘリコプター","ヘリコプター","herikoputaa","helicopter",9],["旅","たび","tabi","journey",9],["帰り","かえり","kaeri","return; way back",9],["行き","いき","iki","outward journey",9],["往復","おうふく","oufuku","round trip",9],["片道","かたみち","katamichi","one way",9],["乗り換え","のりかえ","norikae","transfer; change",9],["終電","しゅうでん","shuuden","last train",9],["始発","しはつ","shihatsu","first train",9],["満席","まんせき","manseki","fully booked",9],["空席","くうせき","kuuseki","vacant seat",9],["定期券","ていきけん","teikiken","commuter pass",9],["町","まち","machi","town",10],["市","し","shi","city",10],["村","むら","mura","village",10],["国","くに","kuni","country",10],["東京","とうきょう","toukyou","Tokyo",10],["日本","にほん","nihon","Japan",10],["外国","がいこく","gaikoku","foreign country",10],["都会","とかい","tokai","city; urban area",10],["田舎","いなか","inaka","countryside",10],["近所","きんじょ","kinjo","neighbourhood",10],["店","みせ","mise","shop",10],["スーパー","スーパー","suupaa","supermarket",10],["コンビニ","コンビニ","konbini","convenience store",10],["デパート","デパート","depaato","department store",10],["市場","いちば","ichiba","market",10],["銀行","ぎんこう","ginkou","bank",10],["郵便局","ゆうびんきょく","yuubinkyoku","post office",10],["薬局","やっきょく","yakkyoku","pharmacy",10],["学校","がっこう","gakkou","school",10],["大学","だいがく","daigaku","university",10],["幼稚園","ようちえん","youchien","kindergarten",10],["小学校","しょうがっこう","shougakkou","primary school",10],["中学校","ちゅうがっこう","chuugakkou","junior high school",10],["高校","こうこう","koukou","high school",10],["図書館","としょかん","toshokan","library",10],["映画館","えいがかん","eigakan","cinema",10],["美術館","びじゅつかん","bijutsukan","art museum",10],["博物館","はくぶつかん","hakubutsukan","museum",10],["公園","こうえん","kouen","park",10],["動物園","どうぶつえん","doubutsuen","zoo",10],["水族館","すいぞくかん","suizokukan","aquarium",10],["神社","じんじゃ","jinja","shrine",10],["お寺","おてら","otera","temple",10],["教会","きょうかい","kyoukai","church",10],["城","しろ","shiro","castle",10],["宮殿","きゅうでん","kyuuden","palace",10],["劇場","げきじょう","gekijou","theatre",10],["スタジアム","スタジアム","sutajiamu","stadium",10],["体育館","たいいくかん","taiikukan","gymnasium",10],["プール","プール","puuru","swimming pool",10],["本屋","ほんや","honya","bookshop",10],["花屋","はなや","hanaya","florist",10],["パン屋","パンや","panya","bakery",10],["肉屋","にくや","nikuya","butcher",10],["魚屋","さかなや","sakanaya","fishmonger",10],["八百屋","やおや","yaoya","greengrocer",10],["文房具屋","ぶんぼうぐや","bunbouguya","stationery shop",10],["美容院","びよういん","biyouin","hair salon",10],["理髪店","りはつてん","rihatsuten","barber",10],["クリーニング","クリーニング","kuriiningu","dry cleaning",10],["交番","こうばん","kouban","police box",10],["消防署","しょうぼうしょ","shoubousho","fire station",10],["市役所","しやくしょ","shiyakusho","city hall",10],["大使館","たいしかん","taishikan","embassy",10],["領事館","りょうじかん","ryoujikan","consulate",10],["工場","こうじょう","koujou","factory",10],["会社","かいしゃ","kaisha","company",10],["事務所","じむしょ","jimusho","office",10],["農場","のうじょう","noujou","farm",10],["牧場","ぼくじょう","bokujou","ranch; pasture",10],["広場","ひろば","hiroba","plaza; square",10],["通り","とおり","toori","street",10],["坂","さか","saka","slope",10],["横丁","よこちょう","yokochou","alley",10],["路地","ろじ","roji","lane; alley",10],["場所","ばしょ","basho","place",10],["建物","たてもの","tatemono","building",10],["ビル","ビル","biru","building",10],["マンション","マンション","manshon","apartment block",10],["アパート","アパート","apaato","apartment",10],["授業","じゅぎょう","jugyou","lesson; class",11],["宿題","しゅくだい","shukudai","homework",11],["試験","しけん","shiken","exam",11],["テスト","テスト","tesuto","test",11],["問題","もんだい","mondai","question; problem",11],["答え","こたえ","kotae","answer",11],["教科書","きょうかしょ","kyoukasho","textbook",11],["練習","れんしゅう","renshuu","practice",11],["復習","ふくしゅう","fukushuu","review; revision",11],["予習","よしゅう","yoshuu","lesson preparation",11],["勉強","べんきょう","benkyou","study",11],["研究","けんきゅう","kenkyuu","research",11],["発表","はっぴょう","happyou","presentation",11],["レポート","レポート","repooto","report",11],["論文","ろんぶん","ronbun","thesis; essay",11],["質問","しつもん","shitsumon","question",11],["説明","せつめい","setsumei","explanation",11],["例","れい","rei","example",11],["意味","いみ","imi","meaning",11],["翻訳","ほんやく","honyaku","translation",11],["言語","げんご","gengo","language",11],["日本語","にほんご","nihongo","Japanese language",11],["英語","えいご","eigo","English language",11],["中国語","ちゅうごくご","chuugokugo","Chinese language",11],["韓国語","かんこくご","kankokugo","Korean language",11],["フランス語","フランスご","furansugo","French language",11],["ドイツ語","ドイツご","doitsugo","German language",11],["数学","すうがく","suugaku","mathematics",11],["科学","かがく","kagaku","science",11],["歴史","れきし","rekishi","history",11],["地理","ちり","chiri","geography",11],["音楽","おんがく","ongaku","music",11],["美術","びじゅつ","bijutsu","art",11],["体育","たいいく","taiiku","physical education",11],["国語","こくご","kokugo","Japanese (school subject)",11],["理科","りか","rika","science (school subject)",11],["社会","しゃかい","shakai","social studies",11],["経済","けいざい","keizai","economics",11],["文学","ぶんがく","bungaku","literature",11],["哲学","てつがく","tetsugaku","philosophy",11],["会議","かいぎ","kaigi","meeting",11],["上司","じょうし","joushi","boss",11],["部下","ぶか","buka","subordinate",11],["同僚","どうりょう","douryou","colleague",11],["先輩","せんぱい","senpai","senior",11],["後輩","こうはい","kouhai","junior",11],["社長","しゃちょう","shachou","company president",11],["部長","ぶちょう","buchou","department manager",11],["課長","かちょう","kachou","section manager",11],["店長","てんちょう","tenchou","shop manager",11],["給料","きゅうりょう","kyuuryou","salary",11],["ボーナス","ボーナス","boonasu","bonus",11],["アルバイト","アルバイト","arubaito","part-time job",11],["就職","しゅうしょく","shuushoku","finding a job",11],["転職","てんしょく","tenshoku","changing jobs",11],["残業","ざんぎょう","zangyou","overtime",11],["出張","しゅっちょう","shucchou","business trip",11],["休暇","きゅうか","kyuuka","holiday; leave",11],["退職","たいしょく","taishoku","retirement; resignation",11],["面接","めんせつ","mensetsu","interview",11],["履歴書","りれきしょ","rirekisho","CV; resume",11],["メール","メール","meeru","email",11],["会議室","かいぎしつ","kaigishitsu","meeting room",11],["コピー","コピー","kopii","photocopy",11],["プリンター","プリンター","purintaa","printer",11],["資料","しりょう","shiryou","materials; data",11],["書類","しょるい","shorui","documents",11],["名刺","めいし","meishi","business card",11],["印鑑","いんかん","inkan","personal seal",11],["ファックス","ファックス","fakkusu","fax",11],["行く","いく","iku","to go",12],["来る","くる","kuru","to come",12],["帰る","かえる","kaeru","to return home",12],["食べる","たべる","taberu","to eat",12],["飲む","のむ","nomu","to drink",12],["見る","みる","miru","to see",12],["聞く","きく","kiku","to listen; to ask",12],["読む","よむ","yomu","to read",12],["書く","かく","kaku","to write",12],["話す","はなす","hanasu","to speak",12],["会う","あう","au","to meet",12],["買う","かう","kau","to buy",12],["売る","うる","uru","to sell",12],["作る","つくる","tsukuru","to make",12],["知る","しる","shiru","to know",12],["思う","おもう","omou","to think",12],["忘れる","わすれる","wasureru","to forget",12],["覚える","おぼえる","oboeru","to remember; to learn",12],["教える","おしえる","oshieru","to teach; to tell",12],["習う","ならう","narau","to learn",12],["歩く","あるく","aruku","to walk",12],["走る","はしる","hashiru","to run",12],["泳ぐ","およぐ","oyogu","to swim",12],["立つ","たつ","tatsu","to stand",12],["座る","すわる","suwaru","to sit",12],["寝る","ねる","neru","to sleep; to go to bed",12],["起きる","おきる","okiru","to wake up; to get up",12],["働く","はたらく","hataraku","to work",12],["休む","やすむ","yasumu","to rest",12],["遊ぶ","あそぶ","asobu","to play",12],["笑う","わらう","warau","to laugh",12],["泣く","なく","naku","to cry",12],["怒る","おこる","okoru","to get angry",12],["驚く","おどろく","odoroku","to be surprised",12],["始める","はじめる","hajimeru","to begin (something)",12],["終わる","おわる","owaru","to end",12],["開ける","あける","akeru","to open",12],["閉める","しめる","shimeru","to close",12],["開く","あく","aku","to open (by itself)",12],["閉まる","しまる","shimaru","to close (by itself)",12],["入る","はいる","hairu","to enter",12],["出る","でる","deru","to leave; to exit",12],["乗る","のる","noru","to ride",12],["降りる","おりる","oriru","to get off",12],["着く","つく","tsuku","to arrive",12],["出かける","でかける","dekakeru","to go out",12],["迎える","むかえる","mukaeru","to greet; to pick up",12],["送る","おくる","okuru","to send",12],["届く","とどく","todoku","to arrive; to be delivered",12],["渡す","わたす","watasu","to hand over",12],["借りる","かりる","kariru","to borrow",12],["貸す","かす","kasu","to lend",12],["返す","かえす","kaesu","to return (something)",12],["あげる","あげる","ageru","to give",12],["もらう","もらう","morau","to receive",12],["くれる","くれる","kureru","to give (to me)",12],["手伝う","てつだう","tetsudau","to help",12],["助ける","たすける","tasukeru","to help; to rescue",12],["紹介する","しょうかいする","shoukaisuru","to introduce",12],["招待する","しょうたいする","shoutaisuru","to invite",12],["着る","きる","kiru","to wear (upper body)",12],["脱ぐ","ぬぐ","nugu","to take off (clothes)",12],["履く","はく","haku","to wear (shoes; trousers)",12],["被る","かぶる","kaburu","to wear (on the head)",12],["洗う","あらう","arau","to wash",12],["磨く","みがく","migaku","to brush; to polish",12],["片付ける","かたづける","katatsukeru","to tidy up",12],["捨てる","すてる","suteru","to throw away",12],["拾う","ひろう","hirou","to pick up",12],["落とす","おとす","otosu","to drop",12],["切る","きる","kiru","to cut",12],["折る","おる","oru","to fold; to break",12],["破る","やぶる","yaburu","to tear",12],["燃える","もえる","moeru","to burn",12],["冷える","ひえる","hieru","to get cold",12],["温める","あたためる","atatameru","to warm up",12],["乾く","かわく","kawaku","to dry",12],["濡れる","ぬれる","nureru","to get wet",12],["汚れる","よごれる","yogoreru","to get dirty",12],["壊れる","こわれる","kowareru","to break",12],["探す","さがす","sagasu","to look for",12],["見つける","みつける","mitsukeru","to find",12],["失くす","なくす","nakusu","to lose (something)",12],["置く","おく","oku","to put",12],["並ぶ","ならぶ","narabu","to line up",12],["並べる","ならべる","naraberu","to arrange in a line",12],["集める","あつめる","atsumeru","to collect",12],["運ぶ","はこぶ","hakobu","to carry",12],["持つ","もつ","motsu","to hold; to have",12],["取る","とる","toru","to take",12],["押す","おす","osu","to push",12],["引く","ひく","hiku","to pull",12],["打つ","うつ","utsu","to hit",12],["蹴る","ける","keru","to kick",12],["投げる","なげる","nageru","to throw",12],["捕まえる","つかまえる","tsukamaeru","to catch",12],["逃げる","にげる","nigeru","to escape; to run away",12],["追いかける","おいかける","oikakeru","to chase",12],["転ぶ","ころぶ","korobu","to fall over",12],["滑る","すべる","suberu","to slide; to slip",12],["歌う","うたう","utau","to sing",12],["踊る","おどる","odoru","to dance",12],["弾く","ひく","hiku","to play (instrument)",12],["吹く","ふく","fuku","to blow",12],["描く","えがく","egaku","to draw; to paint",12],["撮る","とる","toru","to take (a photo)",12],["直す","なおす","naosu","to fix; to repair",12],["治る","なおる","naoru","to recover; to be fixed",12],["痛む","いたむ","itamu","to hurt; to ache",12],["間に合う","まにあう","maniau","to be in time",12],["愛する","あいする","aisuru","to love",12],["信じる","しんじる","shinjiru","to believe",12],["心配する","しんぱいする","shinpaisuru","to worry",12],["頑張る","がんばる","ganbaru","to do one's best",12],["慣れる","なれる","nareru","to get used to",12],["困る","こまる","komaru","to be troubled",12],["喜ぶ","よろこぶ","yorokobu","to be glad",12],["悲しむ","かなしむ","kanashimu","to grieve",12],["負ける","まける","makeru","to lose; to be defeated",12],["勝つ","かつ","katsu","to win",12],["大きい","おおきい","ookii","big",13],["小さい","ちいさい","chiisai","small",13],["新しい","あたらしい","atarashii","new",13],["古い","ふるい","furui","old",13],["高い","たかい","takai","high; expensive",13],["安い","やすい","yasui","cheap",13],["低い","ひくい","hikui","low",13],["長い","ながい","nagai","long",13],["短い","みじかい","mijikai","short",13],["広い","ひろい","hiroi","spacious; wide",13],["狭い","せまい","semai","narrow; cramped",13],["明るい","あかるい","akarui","bright",13],["暗い","くらい","kurai","dark",13],["重い","おもい","omoi","heavy",13],["軽い","かるい","karui","light (weight)",13],["強い","つよい","tsuyoi","strong",13],["弱い","よわい","yowai","weak",13],["速い","はやい","hayai","fast",13],["遅い","おそい","osoi","slow; late",13],["早い","はやい","hayai","early",13],["暑い","あつい","atsui","hot (weather)",13],["寒い","さむい","samui","cold (weather)",13],["熱い","あつい","atsui","hot (to touch)",13],["冷たい","つめたい","tsumetai","cold (to touch)",13],["暖かい","あたたかい","atatakai","warm",13],["涼しい","すずしい","suzushii","cool",13],["痛い","いたい","itai","painful",13],["痒い","かゆい","kayui","itchy",13],["忙しい","いそがしい","isogashii","busy",13],["暇","ひま","hima","free (time)",13],["美味しい","おいしい","oishii","delicious",13],["まずい","まずい","mazui","bad-tasting",13],["甘い","あまい","amai","sweet",13],["辛い","からい","karai","spicy",13],["苦い","にがい","nigai","bitter",13],["酸っぱい","すっぱい","suppai","sour",13],["しょっぱい","しょっぱい","shoppai","salty",13],["濃い","こい","koi","strong (taste; colour)",13],["薄い","うすい","usui","thin; weak",13],["うるさい","うるさい","urusai","noisy",13],["静か","しずか","shizuka","quiet",13],["賑やか","にぎやか","nigiyaka","lively",13],["有名","ゆうめい","yuumei","famous",13],["便利","べんり","benri","convenient",13],["不便","ふべん","fuben","inconvenient",13],["安全","あんぜん","anzen","safe",13],["危険","きけん","kiken","dangerous",13],["大切","たいせつ","taisetsu","precious; important",13],["大事","だいじ","daiji","important",13],["必要","ひつよう","hitsuyou","necessary",13],["楽しい","たのしい","tanoshii","fun",13],["嬉しい","うれしい","ureshii","glad; happy",13],["悲しい","かなしい","kanashii","sad",13],["寂しい","さびしい","sabishii","lonely",13],["恥ずかしい","はずかしい","hazukashii","embarrassing",13],["懐かしい","なつかしい","natsukashii","nostalgic",13],["珍しい","めずらしい","mezurashii","rare; unusual",13],["難しい","むずかしい","muzukashii","difficult",13],["優しい","やさしい","yasashii","kind; gentle",13],["厳しい","きびしい","kibishii","strict",13],["何","なに","nani","what",14],["誰","だれ","dare","who",14],["いつ","いつ","itsu","when",14],["どこ","どこ","doko","where",14],["どれ","どれ","dore","which",14],["どの","どの","dono","which (before a noun)",14],["どう","どう","dou","how",14],["なぜ","なぜ","naze","why",14],["どうして","どうして","doushite","why",14],["いくつ","いくつ","ikutsu","how many; how old",14],["いくら","いくら","ikura","how much (price)",14],["どちら","どちら","dochira","which; where (polite)",14],["誰の","だれの","dareno","whose",14],["はい","はい","hai","yes",14],["いいえ","いいえ","iie","no",14],["おはよう","おはよう","ohayou","good morning",14],["こんにちは","こんにちは","konnichiwa","hello",14],["こんばんは","こんばんは","konbanwa","good evening",14],["ありがとう","ありがとう","arigatou","thank you",14],["ありがとうございます","ありがとうございます","arigatou gozaimasu","thank you (polite)",14],["すみません","すみません","sumimasen","excuse me; sorry",14],["ごめんなさい","ごめんなさい","gomennasai","I'm sorry",14],["お願いします","おねがいします","onegaishimasu","please",14],["どうぞ","どうぞ","douzo","please; go ahead",14],["いただきます","いただきます","itadakimasu","let's eat (said before meals)",14],["ごちそうさまでした","ごちそうさまでした","gochisousamadeshita","thank you for the meal",14],["おやすみなさい","おやすみなさい","oyasuminasai","good night",14],["さようなら","さようなら","sayounara","goodbye",14],["お元気ですか","おげんきですか","ogenki desu ka","how are you",14],["ただいま","ただいま","tadaima","I'm home",14],["おかえりなさい","おかえりなさい","okaerinasai","welcome home",14],["大丈夫","だいじょうぶ","daijoubu","all right; OK",14],["わかりました","わかりました","wakarimashita","I understand",14],["知りません","しりません","shirimasen","I don't know",14],["もう一度","もういちど","mou ichido","once more",14]];
+  var WORDS=VOCAB.map(function(w,i){
+    return {i:i,kanji:w[0],kana:w[1],romaji:w[2],english:w[3],cat:VOCAB_CATS[w[4]]};
+  });
+  var LS_KEY="mei-vocab-known-v1";
+  var known={};
+  try{
+    JSON.parse(localStorage.getItem(LS_KEY)||"[]").forEach(function(i){ if(typeof i==="number") known[i]=true; });
+  }catch(e){}
+  function saveKnown(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(Object.keys(known).map(function(k){return +k;}))); }catch(e){}
+  }
+  function fmt(n){ return n.toLocaleString("en-US"); }
+
+  var vocabGrid=document.getElementById("grid-vocab"),
+      vocabCount=document.getElementById("vocab-count"),
+      vocabNone=document.getElementById("vocab-none"),
+      progressLabel=document.getElementById("vocab-progress-label"),
+      progressBar=document.getElementById("vocab-progress-bar"),
+      progressFill=document.getElementById("vocab-progress-fill"),
+      cardEls=[], cardBtns=[];
+
+  function updateProgress(){
+    var n=Object.keys(known).length;
+    progressLabel.textContent="You know "+fmt(n)+" of "+fmt(WORDS.length)+" words";
+    progressFill.style.width=(n/WORDS.length*100)+"%";
+    progressBar.setAttribute("aria-valuenow", n);
+  }
+  function paintCard(i){
+    var on=!!known[i];
+    cardEls[i].classList.toggle("known", on);
+    cardBtns[i].textContent=on?"✓ Known":"Know it";
+    cardBtns[i].setAttribute("aria-pressed", on?"true":"false");
+  }
+  function setKnown(i,on){
+    if(on){ known[i]=true; } else { delete known[i]; }
+    saveKnown(); paintCard(i); updateProgress();
+  }
+
+  WORDS.forEach(function(w){
+    var card=document.createElement("div");
+    card.className="word-card";
+    var kj=document.createElement("div"); kj.className="w-kanji"; kj.textContent=w.kanji;
+    var rd=document.createElement("div"); rd.className="w-read";
+    rd.textContent=(w.kana!==w.kanji ? w.kana+" · " : "")+w.romaji;
+    var en=document.createElement("div"); en.className="w-en"; en.textContent=w.english;
+    var ct=document.createElement("span"); ct.className="w-cat"; ct.textContent=w.cat;
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="know-btn"; btn.textContent="Know it";
+    btn.setAttribute("aria-pressed","false");
+    btn.setAttribute("aria-label","Mark “"+w.english+"” ("+w.romaji+") as known");
+    btn.addEventListener("click",function(){ setKnown(w.i, !known[w.i]); });
+    card.appendChild(kj); card.appendChild(rd); card.appendChild(en); card.appendChild(ct); card.appendChild(btn);
+    card.dataset.cat=w.cat;
+    card.dataset.search=(w.kanji+" "+w.kana+" "+w.romaji+" "+w.english).toLowerCase();
+    vocabGrid.appendChild(card);
+    cardEls.push(card); cardBtns.push(btn);
+    if(known[w.i]) paintCard(w.i);
+  });
+  updateProgress();
+
+  /* category chips */
+  var catCounts={};
+  WORDS.forEach(function(w){ catCounts[w.cat]=(catCounts[w.cat]||0)+1; });
+  var chipsWrap=document.getElementById("vocab-chips"), chipEls=[];
+  var currentCat="All";
+  function addChip(name,count){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip";
+    b.setAttribute("aria-pressed", name===currentCat?"true":"false");
+    b.innerHTML="";
+    b.appendChild(document.createTextNode(name));
+    var n=document.createElement("span"); n.className="n"; n.textContent=fmt(count);
+    b.appendChild(n);
+    b.addEventListener("click",function(){
+      currentCat=name;
+      chipEls.forEach(function(c){ c.el.setAttribute("aria-pressed", c.name===name?"true":"false"); });
+      applyVocabFilter();
+    });
+    chipsWrap.appendChild(b);
+    chipEls.push({name:name,el:b});
+  }
+  addChip("All", WORDS.length);
+  VOCAB_CATS.forEach(function(c){ addChip(c, catCounts[c]||0); });
+
+  /* search + filtering */
+  var vocabSearch=document.getElementById("vocab-search"), currentQuery="";
+  function filteredWords(){
+    var q=currentQuery.trim().toLowerCase(), out=[];
+    WORDS.forEach(function(w){
+      if(currentCat!=="All" && w.cat!==currentCat) return;
+      if(q && (w.kanji+" "+w.kana+" "+w.romaji+" "+w.english).toLowerCase().indexOf(q)===-1) return;
+      out.push(w);
+    });
+    return out;
+  }
+  function applyVocabFilter(){
+    var q=currentQuery.trim().toLowerCase(), shown=0;
+    cardEls.forEach(function(card){
+      var hit=(currentCat==="All" || card.dataset.cat===currentCat) &&
+              (!q || card.dataset.search.indexOf(q)>-1);
+      card.classList.toggle("hidden",!hit);
+      if(hit) shown++;
+    });
+    vocabCount.textContent="Showing "+fmt(shown)+" of "+fmt(WORDS.length)+" words";
+    vocabNone.classList.toggle("hidden", shown>0);
+    if(vocabMode==="flash") startDeck();
+  }
+  vocabSearch.addEventListener("input",function(){
+    currentQuery=vocabSearch.value;
+    applyVocabFilter();
+  });
+
+  /* reset progress (two-step confirm) */
+  var resetBtn=document.getElementById("vocab-reset"), resetTimer=null;
+  resetBtn.addEventListener("click",function(){
+    if(resetBtn.dataset.armed){
+      delete resetBtn.dataset.armed;
+      resetBtn.textContent="Reset progress";
+      resetBtn.classList.remove("confirm");
+      clearTimeout(resetTimer);
+      known={};
+      saveKnown();
+      cardEls.forEach(function(_,i){ paintCard(i); });
+      updateProgress();
+    }else{
+      resetBtn.dataset.armed="1";
+      resetBtn.textContent="Are you sure? Tap again to reset";
+      resetBtn.classList.add("confirm");
+      resetTimer=setTimeout(function(){
+        delete resetBtn.dataset.armed;
+        resetBtn.textContent="Reset progress";
+        resetBtn.classList.remove("confirm");
+      },4000);
+    }
+  });
+
+  /* mode toggle */
+  var vocabMode="browse";
+  var modeBtns=document.querySelectorAll("#page-vocab .tabs button"),
+      browsePane=document.getElementById("vocab-browse"),
+      flashPane=document.getElementById("vocab-flash");
+  modeBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      vocabMode=btn.dataset.vmode;
+      modeBtns.forEach(function(b){ b.setAttribute("aria-selected", b===btn?"true":"false"); });
+      browsePane.classList.toggle("hidden", vocabMode!=="browse");
+      flashPane.classList.toggle("hidden", vocabMode!=="flash");
+      if(vocabMode==="flash") startDeck();
+    });
+  });
+
+  /* flashcards */
+  var flashcard=document.getElementById("flashcard"),
+      fcKanji=document.getElementById("fc-kanji"),
+      fcKana=document.getElementById("fc-kana"),
+      fcRomaji=document.getElementById("fc-romaji"),
+      fcEnglish=document.getElementById("fc-english"),
+      fcCat=document.getElementById("fc-cat"),
+      flashCount=document.getElementById("flash-count"),
+      flashFill=document.getElementById("flash-fill"),
+      flashScene=document.getElementById("flash-scene"),
+      flashActions=document.getElementById("flash-actions"),
+      flashDone=document.getElementById("flash-done"),
+      flashDoneText=document.getElementById("flash-done-text"),
+      flashNone=document.getElementById("flash-none"),
+      deck=[], deckPos=0;
+
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function startDeck(){
+    deck=shuffle(filteredWords().slice());
+    deckPos=0;
+    showFlashCard();
+  }
+  function showFlashCard(){
+    var empty=deck.length===0, done=!empty && deckPos>=deck.length;
+    flashNone.classList.toggle("hidden", !empty);
+    flashScene.classList.toggle("hidden", empty||done);
+    flashActions.classList.toggle("hidden", empty||done);
+    flashDone.classList.toggle("hidden", !done);
+    flashCount.classList.toggle("hidden", empty);
+    if(empty){
+      flashCount.textContent="";
+      flashFill.style.width="0%";
+      return;
+    }
+    if(done){
+      flashCount.textContent="Card "+fmt(deck.length)+" of "+fmt(deck.length);
+      flashFill.style.width="100%";
+      var k=deck.filter(function(w){ return !!known[w.i]; }).length;
+      flashDoneText.textContent="That's the whole set — you know "+fmt(k)+" of these "+fmt(deck.length)+" words. Nice work!";
+      return;
+    }
+    var w=deck[deckPos];
+    flashcard.classList.remove("flipped");
+    fcKanji.textContent=w.kanji;
+    fcKana.textContent=w.kana!==w.kanji ? w.kana : "";
+    fcRomaji.textContent=w.romaji;
+    fcEnglish.textContent=w.english;
+    fcCat.textContent=w.cat;
+    flashCount.textContent="Card "+fmt(deckPos+1)+" of "+fmt(deck.length);
+    flashFill.style.width=(deckPos/deck.length*100)+"%";
+  }
+  flashcard.addEventListener("click",function(){ flashcard.classList.toggle("flipped"); });
+  document.getElementById("flash-learning").addEventListener("click",function(){
+    deckPos++; showFlashCard();
+  });
+  document.getElementById("flash-know").addEventListener("click",function(){
+    var w=deck[deckPos];
+    if(w && !known[w.i]) setKnown(w.i, true);
+    deckPos++; showFlashCard();
+  });
+  document.getElementById("flash-again").addEventListener("click",startDeck);
+
+  applyVocabFilter();
+
+  /* ---------- flashcards deck (deck 1: cards 1–5) ---------- */
+  var FC_DECK=[
+    {n:1,word:"私",reading:"わたし",romaji:"watashi",meaning:"I; me",hint:"わ",
+     ex:{kj:[["これは","dark"],["私","verm"],["です。","dark"]],
+         kn:[["これは","gray"],["わたし","verm"],["です。","gray"]],
+         romaji:"Kore wa watashi desu.",english:"This is me."},
+     related:[],forms:[]},
+    {n:2,word:"僕",reading:"ぼく",romaji:"boku",meaning:"I (male)",hint:"ぼ",
+     ex:{kj:[["僕","verm"],["は元気です。","dark"]],
+         kn:[["ぼく","verm"],["は げんきです。","gray"]],
+         romaji:"Boku wa genki desu.",english:"I'm fine."},
+     related:[],forms:[]},
+    {n:3,word:"あなた",reading:"あなた",romaji:"anata",meaning:"you",hint:"あ",
+     ex:{kj:[["あなた","verm"],["は先生です。","dark"]],
+         kn:[["あなた","verm"],["は せんせいです。","gray"]],
+         romaji:"Anata wa sensei desu.",english:"You are a teacher."},
+     related:[],forms:[]},
+    {n:4,word:"彼",reading:"かれ",romaji:"kare",meaning:"he",hint:"か",
+     ex:{kj:[["彼","verm"],["は学生です。","dark"]],
+         kn:[["かれ","verm"],["は がくせいです。","gray"]],
+         romaji:"Kare wa gakusei desu.",english:"He is a student."},
+     related:[],forms:[]},
+    {n:5,word:"彼女",reading:"かのじょ",romaji:"kanojo",meaning:"she",hint:"か",
+     ex:{kj:[["彼女","verm"],["は先生です。","dark"]],
+         kn:[["かのじょ","verm"],["は せんせいです。","gray"]],
+         romaji:"Kanojo wa sensei desu.",english:"She is a teacher."},
+     related:[["彼","かれ","he","かれ"]],forms:[]}
+  ];
+  var FC_LS="mei-flashcards-deck1-v1";
+  var fcState=null;
+  function fcDefaultState(){
+    var s={cur:0,groups:{},stats:{},secs:0,newWin:{key:"",count:0},hasStudied:false};
+    FC_DECK.forEach(function(c){
+      s.groups[c.n]=1;
+      s.stats[c.n]={times:0,wrongs:0,last:null};
+    });
+    return s;
+  }
+  function fcLoad(){
+    var s=fcDefaultState();
+    try{
+      var raw=JSON.parse(localStorage.getItem(FC_LS)||"null");
+      if(raw){
+        if(typeof raw.cur==="number"&&raw.cur>=0&&raw.cur<FC_DECK.length) s.cur=raw.cur;
+        if(typeof raw.secs==="number"&&raw.secs>=0) s.secs=raw.secs;
+        if(raw.newWin&&typeof raw.newWin.key==="string"&&typeof raw.newWin.count==="number"&&raw.newWin.count>=0) s.newWin={key:raw.newWin.key,count:raw.newWin.count};
+        FC_DECK.forEach(function(c){
+          if(raw.groups&&raw.groups[c.n]>=1&&raw.groups[c.n]<=5) s.groups[c.n]=raw.groups[c.n];
+          if(raw.stats&&raw.stats[c.n]){
+            var st=raw.stats[c.n];
+            if(typeof st.times==="number") s.stats[c.n].times=st.times;
+            if(typeof st.wrongs==="number") s.stats[c.n].wrongs=st.wrongs;
+            if(typeof st.last==="string") s.stats[c.n].last=st.last;
+          }
+        });
+        /* New (box 1) is only for words never studied yet: a word saved
+           in box 1 that has already been studied belongs in A little
+           (box 2) now */
+        FC_DECK.forEach(function(c){
+          if(s.stats[c.n].times>0&&s.groups[c.n]===1) s.groups[c.n]=2;
+        });
+        /* hasStudied: once true it stays true for good — it is what
+           turns the cover button from "Start studying" (first time
+           only) into "Continue studying" (every time after). Saved
+           states from before this flag existed have no hasStudied
+           field, so any pre-existing progress in them (a word graded,
+           a box moved, new words brought in) counts as having studied */
+        if(typeof raw.hasStudied==="boolean") s.hasStudied=raw.hasStudied;
+        if(!s.hasStudied){
+          var anyProgress=(s.newWin&&s.newWin.count>0);
+          FC_DECK.forEach(function(c){
+            if(s.stats[c.n].times>0||s.groups[c.n]!==1) anyProgress=true;
+          });
+          if(anyProgress) s.hasStudied=true;
+        }
+      }
+    }catch(e){}
+    return s;
+  }
+  function fcSave(){
+    try{ localStorage.setItem(FC_LS, JSON.stringify(fcState)); }catch(e){}
+  }
+  fcState=fcLoad();
+
+  /* ---------- flashcard settings (saved in this browser) ---------- */
+  var FC_SET_LS="mei-flashcards-settings-v1";
+  var fcSettings={audio:true,vibration:true,autoplay:"once",romaji:true,direction:"jp-en",newAmount:5,newPeriod:"day",reviewPace:"normal",hint:"3",finishBy:""};
+  (function fcLoadSettings(){
+    try{
+      var raw=JSON.parse(localStorage.getItem(FC_SET_LS)||"null");
+      if(!raw) return;
+      if(typeof raw.audio==="boolean") fcSettings.audio=raw.audio;
+      if(typeof raw.vibration==="boolean") fcSettings.vibration=raw.vibration;
+      if(["off","once","twice","three"].indexOf(raw.autoplay)>-1) fcSettings.autoplay=raw.autoplay;
+      if(typeof raw.romaji==="boolean") fcSettings.romaji=raw.romaji;
+      if(["jp-en","en-jp","mix"].indexOf(raw.direction)>-1) fcSettings.direction=raw.direction;
+      if([1,5,10,20].indexOf(raw.newAmount)>-1) fcSettings.newAmount=raw.newAmount;
+      if(["day","week","month"].indexOf(raw.newPeriod)>-1) fcSettings.newPeriod=raw.newPeriod;
+      if(["relaxed","normal","fast"].indexOf(raw.reviewPace)>-1) fcSettings.reviewPace=raw.reviewPace;
+      if(["1","2","3","full"].indexOf(raw.hint)>-1) fcSettings.hint=raw.hint;
+      if(typeof raw.finishBy==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(raw.finishBy)) fcSettings.finishBy=raw.finishBy;
+    }catch(e){}
+  })();
+  function fcSaveSettings(){
+    try{ localStorage.setItem(FC_SET_LS, JSON.stringify(fcSettings)); }catch(e){}
+  }
+  /* the goal: while a Finish by date is set, valid, not passed, and
+     words are still to go, the goal sets the cover's daily target —
+     the X in "Words per day: X" — and the pace setting steps aside
+     on the cover. It is INFORMATION ONLY: it never blocks, ends or
+     limits a study session; every unfinished card stays playable. As
+     soon as the date is cleared, passed, or the goal is reached
+     (nothing left to go), the pace setting is back on the cover
+     exactly as before. */
+  function fcGoalInfo(){
+    var total=FC_DECK.length, known=0;
+    FC_DECK.forEach(function(c){ if(fcState.groups[c.n]===5) known++; });
+    var info={active:false,total:total,done:known,left:total-known,perDay:0,days:0,dateStr:""};
+    if(info.left===0) return info;
+    if(!fcSettings.finishBy) return info;
+    var parts=fcSettings.finishBy.split("-");
+    if(parts.length!==3) return info;
+    var target=new Date(parseInt(parts[0],10),parseInt(parts[1],10)-1,parseInt(parts[2],10));
+    if(isNaN(target.getTime())) return info;
+    var now=new Date();
+    var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var days=Math.round((target-today)/86400000);
+    if(days<0) return info;
+    var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    info.days=days;
+    info.dateStr=target.getDate()+" "+months[target.getMonth()]+" "+target.getFullYear();
+    info.perDay=days===0?info.left:Math.ceil(info.left/days);
+    info.active=true;
+    return info;
+  }
+  function fcEffectiveAmount(){
+    var g=fcGoalInfo();
+    return g.active?g.perDay:fcSettings.newAmount;
+  }
+  function fcEffectivePeriod(){
+    return fcGoalInfo().active?"day":fcSettings.newPeriod;
+  }
+  /* the new-words window: today, this week (from Monday), or this month —
+     while the goal is in charge the window is always the day */
+  function fcWindowKey(){
+    var period=fcEffectivePeriod();
+    var d=new Date(), p=function(n){return (n<10?"0":"")+n;};
+    if(period==="month") return "m-"+d.getFullYear()+"-"+p(d.getMonth()+1);
+    if(period==="week"){
+      var day=(d.getDay()+6)%7, mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-day);
+      return "w-"+mon.getFullYear()+"-"+p(mon.getMonth()+1)+"-"+p(mon.getDate());
+    }
+    return "d-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+  }
+  function fcNewCount(){
+    return fcState.newWin.key===fcWindowKey() ? fcState.newWin.count : 0;
+  }
+  function fcNoteNewWord(){
+    var k=fcWindowKey();
+    if(fcState.newWin.key!==k) fcState.newWin={key:k,count:0};
+    fcState.newWin.count++;
+  }
+
+  var fcStage=document.getElementById("fc-stage"),
+      fcCover=document.getElementById("fc-cover"),
+      fcSettingsEl=document.getElementById("fc-settings"),
+      fcCoverMins=document.getElementById("fc-cover-mins"),
+      fcCoverGroups=document.getElementById("fc-cover-groups"),
+      fcCoverPlan=document.getElementById("fc-cover-plan"),
+      fcCoverGoal=document.getElementById("fc-cover-goal"),
+      fcStartBtn=document.getElementById("fc-start-btn"),
+      fcFront=document.getElementById("fc-front"),
+      fcBack=document.getElementById("fc-back"),
+      fcFrontWord=document.getElementById("fc-front-word"),
+      fcHintTxt=document.getElementById("fc-hint-txt"),
+      fcMins=document.getElementById("fc-mins"),
+      fcBackMins=document.getElementById("fc-back-mins"),
+      fcGroupBar=document.getElementById("fc-groups"),
+      fcCardNum=document.getElementById("fc-card-num"),
+      fcScroll=document.getElementById("fc-scroll"),
+      fcGradeBar=document.getElementById("fc-grade");
+  var fcHintTaps=0;
+  /* review pass: true only while a session started from the cover
+     with EVERY card already in Know is cycling through those Know
+     cards in deck order (see the Start button and fcGrade). It is
+     in-memory only — arriving back at the cover always ends it, and
+     the next Continue tap decides afresh from the boxes: unfinished
+     cards (boxes 1–4) are served first whenever any exist, and the
+     review pass only ever starts when none do. */
+  var fcReview=false;
+  var FC_TINTS=["#D94F43","#E8862E","#D9A92C","#8FAE4C","#57A773"];
+  /* the five boxes, first to last: a word starts in New — never studied
+     yet — and climbs A little → Getting there → Almost until it
+     lands in Know; a wrong answer sends it to A little (box 2), never
+     back to New, which only holds words that have never been studied */
+  var FC_GROUP_LABELS=["New","A little","Getting there","Almost","Know"];
+  var FC_SPK='<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="38" width="14" height="24" fill="#fff"/><polygon points="28,38 52,20 52,80 28,62" fill="#fff"/><path d="M60 36 A18 18 0 0 1 60 64" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 27 A30 30 0 0 1 70 73" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg>';
+  var FC_SPK_ROUND='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#1B2A4A"/><rect x="26" y="40" width="12" height="20" fill="#fff"/><polygon points="38,40 57,26 57,74 38,60" fill="#fff"/><path d="M62 37 A16 16 0 0 1 62 63" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M69 29 A27 27 0 0 1 69 71" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>';
+
+  function fcBuzz(){
+    if(!fcSettings.vibration) return;
+    try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  }
+  /* every deck clip — the word, the example and the related clips
+     for all five cards (plus forms clips, for any card that has
+     forms) — is preloaded into its own persistent Audio element the
+     moment this script loads, long before the learner can tap
+     anything: no clip is fetched, created or decoded at tap time.
+     Each player lives in a hidden pool element inside the stage, so
+     the preloaded players are part of the page and stay loaded for
+     the whole visit; playing one is just "rewind to the start and
+     play" on an element that is already holding its clip. Nothing
+     is audible until a play is actually triggered — preloading
+     itself is silent, and the Audio on/off setting still gates
+     every play call. */
+  var fcPool={}, fcPreloaded=false;
+  function fcPoolEl(){
+    var el=document.getElementById("fc-audio-pool");
+    if(!el){
+      el=document.createElement("div");
+      el.id="fc-audio-pool";
+      el.hidden=true;
+      el.setAttribute("aria-hidden","true");
+      el.style.display="none";
+      fcStage.appendChild(el);
+    }
+    return el;
+  }
+  function fcGetClip(file){
+    var a=fcPool[file];
+    if(a) return a;
+    try{
+      a=new Audio();
+      a.preload="auto";
+      a.src="assets/deck/"+file;
+      a.load();
+      fcPool[file]=a;
+      fcPoolEl().appendChild(a);
+    }catch(e){ return null; }
+    return a;
+  }
+  function fcPreload(){
+    if(fcPreloaded) return;
+    fcPreloaded=true;
+    var files=[];
+    FC_DECK.forEach(function(c){
+      files.push(c.n+"-word.m4a", c.n+"-example.m4a");
+      if(c.related.length) files.push(c.n+"-related.m4a");
+      if(c.forms.length) files.push(c.n+"-forms.m4a");
+    });
+    files.forEach(function(f){ fcGetClip(f); });
+    /* the card pictures preload at the same time, so the art is already
+       there the instant a card is flipped — no late pop-in */
+    FC_DECK.forEach(function(c){
+      try{
+        var im=new Image();
+        im.src="assets/deck/art-"+c.n+".jpg?v=3";
+      }catch(e){}
+    });
+  }
+  /* preload now, at deck load — not when the Flashcards page is
+     first opened, and never at tap time */
+  fcPreload();
+  /* silence every clip at once — used when Audio is switched off in
+     Settings and when the door exit closes the deck */
+  function fcStopAllAudio(){
+    try{
+      Object.keys(fcPool).forEach(function(k){
+        try{ fcPool[k].onended=null; fcPool[k].pause(); }catch(err){}
+      });
+    }catch(err){}
+  }
+  /* start a preloaded clip from its beginning, right now: the
+     player already holds the fetched, decoded clip (see fcPreload),
+     so this is only a rewind when the playhead has actually moved —
+     no fetch, no fresh Audio object, and no pause-then-seek detour
+     in front of play(). Called synchronously inside tap handlers,
+     so the sound starts with the tap itself. */
+  function fcPlayFromStart(a){
+    try{ if(a.currentTime!==0) a.currentTime=0; }catch(e){}
+    var p=a.play();
+    if(p&&p.catch) p.catch(function(){});
+  }
+  function fcPlay(file){
+    if(!fcSettings.audio) return;
+    try{
+      var a=fcGetClip(file);
+      if(!a) return;
+      a.onended=null;
+      fcPlayFromStart(a);
+    }catch(e){}
+  }
+  /* flip auto-play: the Settings choice decides how many times the word is
+     spoken the moment the card is flipped — Off, Once, Twice or 3 times,
+     played back to back with a short breath between repeats. The first
+     play is fired by fcFlipToBack at the very top of the flip tap
+     handler, before any rendering happens. */
+  function fcAutoPlay(file){
+    if(!fcSettings.audio) return;
+    var times={off:0,once:1,twice:2,three:3}[fcSettings.autoplay]||0;
+    if(!times) return;
+    try{
+      var a=fcGetClip(file);
+      if(!a) return;
+      var left=times;
+      a.onended=function(){
+        left--;
+        if(left>0){
+          setTimeout(function(){
+            if(!fcSettings.audio) return;
+            try{ fcPlayFromStart(a); }catch(e){}
+          },260);
+        } else { a.onended=null; }
+      };
+      fcPlayFromStart(a);
+    }catch(e){}
+  }
+  function fcCard(){ return FC_DECK[fcState.cur]; }
+  function fcCounts(){
+    var counts=[0,0,0,0,0];
+    FC_DECK.forEach(function(c){ counts[fcState.groups[c.n]-1]++; });
+    return counts;
+  }
+  /* the group strip always mirrors the deck: live counts and box names,
+     on the cover and on the front of the card. The back has no strip —
+     its Stats section shows the current card's box instead. On the
+     strip the box the current card is in is cream; the rest sit back
+     in grey, so the card's box can be read at a glance. */
+  function fcRenderStrip(bar,counts,curGroup,stripe){
+    if(!bar) return;
+    bar.innerHTML="";
+    counts.forEach(function(cnt,i){
+      var d=document.createElement("div");
+      d.className="fc-g"+i+((i+1)===curGroup?" cur":"");
+      d.style.borderTop=stripe+"px solid "+FC_TINTS[i];
+      var n=document.createElement("span");
+      n.className="fc-cnt";
+      n.textContent=cnt;
+      d.appendChild(n);
+      var l=document.createElement("span");
+      l.className="fc-lab";
+      l.textContent=FC_GROUP_LABELS[i];
+      d.appendChild(l);
+      bar.appendChild(d);
+    });
+  }
+  function fcRenderGroups(){
+    var counts=fcCounts(), curGroup=fcState.groups[fcCard().n];
+    fcRenderStrip(fcGroupBar,counts,curGroup,13);
+  }
+  function fcRenderMins(){
+    var t=Math.floor(fcState.secs/60)+" mins";
+    fcMins.textContent=t;
+    if(fcCoverMins) fcCoverMins.textContent=t;
+    if(fcBackMins) fcBackMins.textContent=t;
+  }
+  function fcPartsHTML(parts,lineClass){
+    var h="";
+    parts.forEach(function(p){
+      var txt=p[0].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      if(p[1]==="verm") h+="<b>"+txt+"</b>";
+      else if(p[1]==="gray"&&lineClass==="jp") h+='<span class="gray">'+txt+"</span>";
+      else h+=txt;
+    });
+    return h;
+  }
+  function fcFitLine(el){
+    el.style.fontSize="";
+    var guard=0;
+    while(el.scrollWidth>el.clientWidth+1&&guard<14){
+      var fs=parseFloat(window.getComputedStyle(el).fontSize);
+      if(!(fs>9)) break;
+      el.style.fontSize=(fs-1)+"px";
+      guard++;
+    }
+  }
+  /* the grade bar's OK button is not a permanent part of the bar that
+     gets shown and hidden — it is BUILT, or left out, for the card on
+     screen right now, from that card's box, every single time this
+     runs: any OK button already in the bar is removed from the
+     document first, and when the current card is in boxes 1–4 a
+     brand-new one — no inline style, no attribute, no class beyond
+     its own, nothing inherited from any earlier card, render or
+     reset — is put between ✗ and ✓. Only in Know (box 5) is no OK
+     button built at all and ✓ fills its space (the bar's no-ok
+     class): a Know card is already fully known, so OK has nothing
+     to send it to. OK from any box 1–4 sends the word straight to
+     Know (box 5). Because the button is recreated rather than
+     restyled, there is no hidden state anywhere for it to get stuck
+     in — the earlier show/hide version could stay missing on the
+     learner's phone after a reset even though every render asked for
+     it back, so that mechanism is gone entirely. The bar's taps are
+     handled by one delegated listener on the bar itself, so a
+     rebuilt button needs no wiring of its own. The bar is repainted
+     from the current card's box at every render, every flip, every
+     card change and every reset. Returns the current card's box. */
+  function fcPaintGradeBar(){
+    var grp=fcState.groups[fcCard().n];
+    /* ONE rule, everywhere: OK exists for boxes 1–4 and is absent
+       for box 5 (Know) — normal studying and the review pass alike,
+       no mode gets a special case. On a Know card the bar is ✗ and
+       the widened ✓ only (the no-ok class below). */
+    var hideOk=grp===5;
+    fcGradeBar.classList.toggle("no-ok", hideOk);
+    var old=document.getElementById("fc-go");
+    if(old&&old.parentNode) old.parentNode.removeChild(old);
+    if(!hideOk){
+      var goBtn=document.createElement("button");
+      goBtn.type="button";
+      goBtn.className="o";
+      goBtn.id="fc-go";
+      goBtn.setAttribute("aria-label","Know it completely — word jumps to the Know box");
+      goBtn.textContent="OK";
+      fcGradeBar.insertBefore(goBtn, document.getElementById("fc-gt"));
+    }
+    return grp;
+  }
+  function fcRenderBack(){
+    var c=fcCard(), st=fcState.stats[c.n];
+    var fcGrp=fcPaintGradeBar();
+    fcCardNum.textContent=c.n;
+    var h="";
+    h+='<div class="fc-wordwrap"><span class="fc-bigword" id="fc-bigword">'+c.word+'</span>'
+      +'<button type="button" class="fc-spk-round" id="fc-word-spk" aria-label="Hear the word">'+FC_SPK_ROUND+'</button></div>';
+    h+='<div class="fc-reading">'+c.reading+'</div>';
+    h+='<div class="fc-meaning">'+(fcSettings.romaji?c.romaji+' — ':'')+c.meaning+'</div>';
+    h+='<img class="fc-art" src="assets/deck/art-'+c.n+'.jpg?v=3" alt="Picture for '+c.word+' ('+c.romaji+') — '+c.meaning+'" />';
+    h+='<div class="fc-bar"><span>Example</span><button type="button" class="fc-spk" data-fc-play="'+c.n+'-example.m4a" aria-label="Hear the example sentence">'+FC_SPK+'</button></div>';
+    h+='<div class="fc-ex"><div class="jp">'+fcPartsHTML(c.ex.kj,"jp")+'</div>'
+      +'<div class="kana">'+fcPartsHTML(c.ex.kn,"kana")+'</div>'
+      +(fcSettings.romaji?'<div class="rom">'+c.ex.romaji+'</div>':'')
+      +'<div class="en">'+c.ex.english+'</div></div>';
+    if(c.related.length){
+      h+='<div class="fc-bar"><span>Related</span><button type="button" class="fc-spk" data-fc-play="'+c.n+'-related.m4a" aria-label="Hear the related words">'+FC_SPK+'</button></div>';
+      h+='<div class="fc-rel">';
+      c.related.forEach(function(r){
+        h+='<div class="row"><b>'+r[0]+'</b> <span class="k">'+r[1]+'</span> <span class="e">'+r[2]+'</span></div>';
+      });
+      h+='</div>';
+    }
+    if(c.forms.length){
+      h+='<div class="fc-bar"><span>Forms</span><button type="button" class="fc-spk" data-fc-play="'+c.n+'-forms.m4a" aria-label="Hear the forms">'+FC_SPK+'</button></div>';
+      h+='<div class="fc-forms">';
+      c.forms.forEach(function(f){
+        h+='<div><div class="lab">'+f[0]+'</div><div class="val">'+f[1]+'</div></div>';
+      });
+      h+='</div>';
+    }
+    var wrongPct=st.times?Math.round(st.wrongs/st.times*100):0;
+    h+='<div class="fc-bar"><span>Stats</span></div>';
+    h+='<div class="fc-stats">'
+      +'<div class="row"><span>Last Studied:</span><span class="v">'+(st.last||"—")+'</span></div>'
+      +'<div class="row"><span>Times Studied:</span><span class="v">'+st.times+'</span></div>'
+      +'<div class="row"><span>Wrong %:</span><span class="v">'+wrongPct+'%</span></div>'
+      +'<div class="row"><span>Box:</span><span class="v">'+FC_GROUP_LABELS[fcGrp-1]+'</span></div>'
+      +'</div>';
+    fcScroll.innerHTML=h;
+    fcScroll.scrollTop=0;
+    var spk=document.getElementById("fc-word-spk");
+    /* speaker buttons play synchronously as the first thing in the
+       tap handler — the clip is already preloaded, so the sound
+       starts with the tap, not after it */
+    spk.addEventListener("click",function(e){ e.stopPropagation(); fcPlay(c.n+"-word.m4a"); fcBuzz(); });
+    fcScroll.querySelectorAll("[data-fc-play]").forEach(function(b){
+      b.addEventListener("click",function(e){ e.stopPropagation(); fcPlay(b.getAttribute("data-fc-play")); fcBuzz(); });
+    });
+    fcPlaceSpeaker();
+    fcScroll.querySelectorAll(".fc-ex .jp,.fc-ex .kana,.fc-ex .rom,.fc-ex .en").forEach(fcFitLine);
+  }
+  function fcPlaceSpeaker(){
+    var w=document.getElementById("fc-bigword"), s=document.getElementById("fc-word-spk");
+    if(!w||!s) return;
+    var wrap=w.parentNode.getBoundingClientRect(), r=w.getBoundingClientRect();
+    s.style.left=(r.right-wrap.left+16)+"px";
+  }
+  /* which side faces up for this card, from the Direction setting */
+  function fcFrontIsEnglish(c){
+    if(fcSettings.direction==="en-jp") return true;
+    if(fcSettings.direction==="mix") return c.n%2===0;
+    return false;
+  }
+  function fcShowOnly(which){
+    fcCover.classList.toggle("hidden", which!=="cover");
+    fcSettingsEl.classList.toggle("hidden", which!=="settings");
+    fcFront.classList.toggle("hidden", which!=="front");
+    fcBack.classList.toggle("hidden", which!=="back");
+  }
+  function fcRenderCover(){
+    var counts=fcCounts();
+    fcCoverGroups.innerHTML="";
+    counts.forEach(function(cnt,i){
+      var d=document.createElement("div");
+      d.className="fc-g"+i;
+      d.style.borderTop="10px solid "+FC_TINTS[i];
+      d.textContent=cnt;
+      var s=document.createElement("span");
+      s.textContent=FC_GROUP_LABELS[i];
+      d.appendChild(s);
+      fcCoverGroups.appendChild(d);
+    });
+    var studied=FC_DECK.filter(function(c){ return fcState.stats[c.n].times>0; }).length;
+    var mastered=counts[4];
+    var paceName={relaxed:"Relaxed",normal:"Normal",fast:"Fast"}[fcSettings.reviewPace];
+    /* the New words sentence and the Complete by lines are mutually
+       exclusive: a filled-in finish date hides the New words sentence
+       entirely (the goal only changes which target figure the cover
+       shows — it never limits studying); with no date set, the
+       New words sentence shows alongside the Select-a-date line.
+       Every line in this block is one uniform bold style. */
+    var effAmount=fcEffectiveAmount(), effPeriod=fcEffectivePeriod();
+    var newWordsLine=
+      "<p>New words: "+effAmount+" per "+effPeriod+" — "+fcNewCount()+" brought in so far this "+effPeriod+".</p>";
+    /* goal block: worked out from the Finish by date in Settings */
+    (function(){
+      var N=FC_DECK.length, D=mastered, L=N-D;
+      var reviewLine="<p>Review pace: "+paceName+"</p>";
+      if(!fcCoverGoal) return;
+      if(L===0){
+        fcCoverPlan.innerHTML="";
+        fcCoverGoal.innerHTML="<p>Goal reached — all "+N+" words known. 🎉</p>"+reviewLine;
+        return;
+      }
+      if(!fcSettings.finishBy){
+        fcCoverPlan.innerHTML=newWordsLine;
+        fcCoverGoal.innerHTML="<p>Select a completion date in the settings.</p>"+reviewLine;
+        return;
+      }
+      var parts=fcSettings.finishBy.split("-");
+      var target=new Date(parseInt(parts[0],10),parseInt(parts[1],10)-1,parseInt(parts[2],10));
+      if(isNaN(target.getTime())){
+        fcCoverPlan.innerHTML=newWordsLine;
+        fcCoverGoal.innerHTML="<p>Select a completion date in the settings.</p>"+reviewLine;
+        return;
+      }
+      fcCoverPlan.innerHTML="";
+      var now=new Date();
+      var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      var days=Math.round((target-today)/86400000);
+      if(days<0){
+        fcCoverGoal.innerHTML="<p>That date has passed — set a new goal in Settings.</p>"+reviewLine;
+        return;
+      }
+      var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+      var dateStr=target.getDate()+" "+months[target.getMonth()]+" "+target.getFullYear();
+      var perDay=days===0?L:Math.ceil(L/days);
+      fcCoverGoal.innerHTML=
+        "<p>Complete by: "+dateStr+".</p>"
+        +"<p>Words per day: <span class=\"fc-perday\">"+perDay+"</span>. <span class=\"fc-done\">"+D+" done</span>, <span class=\"fc-togo\">"+L+" to go</span>.</p>"
+        +reviewLine;
+    })();
+    /* "Start studying" is for the first time only: it keys off the
+       permanent hasStudied flag, not current progress, so grading a
+       single card — or having any progress saved from before — flips
+       it to "Continue studying" for good, Reset cards included */
+    fcStartBtn.textContent=fcState.hasStudied?"Continue studying":"Start studying";
+    fcRenderMins();
+  }
+  function fcShowCover(){
+    /* arriving at the cover ends any session, review pass included;
+       the next Continue tap decides afresh from the boxes */
+    fcReview=false;
+    fcRenderCover();
+    fcShowOnly("cover");
+  }
+  function fcShowSettings(){
+    /* repaint first, so the pace control's stepped-aside state always
+       matches whether the goal is in charge right now */
+    fcPaintSettings();
+    fcShowOnly("settings");
+  }
+  function fcShowFront(){
+    /* a normal session only ever serves cards below Know (box 5):
+       if the saved current card is already in Know — say the deck
+       was left sitting on a finished word — step to the next
+       unfinished card in queue order; if there is none, the deck is
+       done and the cover (with its goal-reached line) is the place
+       to be. Nothing else can turn a card away: no daily cap, no
+       due-date lockout. In a REVIEW pass (fcReview — started from
+       the cover when every card is in Know) Know cards are exactly
+       what is served, so this step-aside is skipped and the current
+       card shows as it stands. */
+    if(!fcReview&&fcState.groups[fcCard().n]===5){
+      var pick=fcPickNext(-1);
+      if(pick<0){ fcShowCover(); return; }
+      fcState.cur=pick;
+      fcSave();
+    }
+    var c=fcCard(), en=fcFrontIsEnglish(c);
+    fcFrontWord.textContent=en?c.meaning:c.word;
+    fcFrontWord.classList.toggle("en", en);
+    fcFrontWord.setAttribute("aria-label", en
+      ? "Flashcard — English: "+c.meaning+". Tap the word to turn the card over and see the Japanese"
+      : "Flashcard — tap the word to turn the card over");
+    fcHintTxt.textContent="";
+    fcHintTaps=0;
+    fcRenderGroups();
+    /* the grade bar belongs to the back, but repaint it for THIS card
+       now as well, so its state already matches the card before any
+       flip can show it */
+    fcPaintGradeBar();
+    fcShowOnly("front");
+  }
+  function fcFlipToBack(){
+    /* already showing the answer: do nothing, so the flip auto-play
+       fires exactly once per flip and never repeats on stray taps */
+    if(!fcBack.classList.contains("hidden")) return;
+    /* the word audio starts FIRST, synchronously inside this tap
+       handler — before the buzz, before the back is rendered, before
+       anything else that could sit between the tap and the sound.
+       How many times it plays is the Auto-play choice in Settings
+       (Off / Once / Twice / 3 times). */
+    fcAutoPlay(fcCard().n+"-word.m4a");
+    fcBuzz();
+    fcRenderBack();
+    fcRenderGroups();
+    fcShowOnly("back");
+    /* and once more now the back is actually on screen: the OK button
+       the learner sees is decided at this moment, from this card's box */
+    fcPaintGradeBar();
+    fcPlaceSpeaker();
+  }
+  fcFrontWord.addEventListener("click",fcFlipToBack);
+  fcFrontWord.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fcFlipToBack(); }
+  });
+  document.getElementById("fc-hint-btn").addEventListener("click",function(e){
+    e.stopPropagation();
+    fcBuzz();
+    /* the Hint setting in Settings caps how many kana of the reading
+       the button reveals, one character per tap: "1 tap", "2 taps" or
+       "3 taps" (the default), or "Full word" for no cap. Once the cap
+       — or the whole reading, if that comes first — is showing, the
+       next tap clears the hint and the tap after starts again at the
+       first character */
+    var chars=Array.from(fcCard().reading||"");
+    var cap=fcSettings.hint==="full"?chars.length:parseInt(fcSettings.hint,10);
+    if(!(cap>0)) cap=3;
+    var limit=Math.min(cap,chars.length);
+    fcHintTaps=(fcHintTaps+1)%(limit+1);
+    fcHintTxt.textContent=chars.slice(0,fcHintTaps).join("");
+  });
+  document.getElementById("fc-back-band").addEventListener("click",function(){ fcShowFront(); });
+  /* ---------- the session queue (rewritten engine) ----------
+     A study session serves EVERY card that is not in Know (box 5):
+     boxes 1–4 are always playable, any number of times, until the
+     learner exits or every card reaches Know. There is no daily cap
+     on studying and no "not due yet" lockout, within or across
+     sessions — the cover's words-per-day figure is a target to aim
+     at, never a gate. And once every card IS in Know, Continue
+     studying starts a review pass through the Know cards instead
+     of dead-ending (see fcReview and the Start button).
+     fcPickNext(exclude) chooses the next card in queue order:
+     - candidates are the unfinished cards (boxes 1–4);
+     - the card just graded (exclude) is never its own next card
+       while other unfinished cards remain; when it is the ONLY
+       unfinished card left it is picked again, so the last word can
+       be drilled up to Know;
+     - order is lowest box first, ties broken by deck order; with
+       Review pace = Fast, box 2 ("A little") cards come first, then
+       the rest lowest-box-first. Review pace only ORDERS the queue —
+       it never makes a card unavailable.
+     Returns -1 only when no unfinished card remains (all in Know). */
+  function fcQueueCmp(a,b){
+    var ba=fcState.groups[FC_DECK[a].n], bb=fcState.groups[FC_DECK[b].n];
+    if(fcSettings.reviewPace==="fast"){
+      var fa=ba===2?0:1, fb=bb===2?0:1;
+      if(fa!==fb) return fa-fb;
+    }
+    if(ba!==bb) return ba-bb;
+    return a-b;
+  }
+  function fcPickNext(exclude){
+    var cand=[], i;
+    for(i=0;i<FC_DECK.length;i++){
+      if(i!==exclude&&fcState.groups[FC_DECK[i].n]<5) cand.push(i);
+    }
+    if(!cand.length){
+      if(exclude>=0&&exclude<FC_DECK.length&&fcState.groups[FC_DECK[exclude].n]<5) return exclude;
+      return -1;
+    }
+    cand.sort(fcQueueCmp);
+    return cand[0];
+  }
+  /* the review pass picker: the next Know card after "from", in
+     deck order, wrapping round the end of the deck back to the
+     start — so a review pass cycles through the known words for as
+     long as the learner keeps going, and only the Exit door ends
+     it. Returns "from" itself when it is the only Know card, and
+     -1 only when no card is in Know at all. */
+  function fcPickReviewNext(from){
+    for(var step=1; step<=FC_DECK.length; step++){
+      var idx=(from+step)%FC_DECK.length;
+      if(fcState.groups[FC_DECK[idx].n]===5) return idx;
+    }
+    return -1;
+  }
+  function fcGrade(kind){
+    /* grading is silent — no encouragement clips, just the tap buzz.
+       ✗ sends the word to A little (box 2) from any box — it has been
+       seen now, so it never goes back to New (box 1), which only holds
+       words never studied yet; ✓ climbs one box; OK jumps to Know */
+    fcBuzz();
+    var c=fcCard(), st=fcState.stats[c.n], g=fcState.groups[c.n];
+    /* a Know card has no OK button anywhere — normal studying or
+       review pass — so an OK grade for one can never be real;
+       ignore it wherever it came from. Boxes 1–4 all have OK and
+       it jumps straight to Know. */
+    var inReview=fcReview&&g===5;
+    if(kind==="o"&&g===5) return;
+    /* the first real grade ends the first time for good: from now on
+       the cover button says "Continue studying", permanently — even
+       after Reset cards, which clear progress but not this flag */
+    fcState.hasStudied=true;
+    var isNew=st.times===0;
+    if(kind==="x"){ fcState.groups[c.n]=2; st.wrongs++; }
+    else if(kind==="o"){ fcState.groups[c.n]=5; }
+    else { fcState.groups[c.n]=Math.min(g+1,5); }
+    st.times++; st.last="Today";
+    if(isNew) fcNoteNewWord();
+    if(inReview&&kind!=="x"){
+      /* review pass, ✓ (the only non-✗ grade a Know card can get —
+         its bar has no OK): the word stays in Know, so move on to
+         the next known word in deck order, cycling until Exit */
+      var rNext=fcPickReviewNext(fcState.cur);
+      if(rNext<0){ fcSave(); fcShowCover(); return; }
+      fcState.cur=rNext;
+      fcSave();
+      fcShowFront();
+      return;
+    }
+    if(inReview){
+      /* review pass, ✗: the word drops back to A little (box 2) and
+         the review pass is over — from here the normal
+         unfinished-card rules take over and serve it first */
+      fcReview=false;
+    }
+    /* a normal session's ONLY end is every word in Know: fcPickNext
+       returns -1 exactly when no unfinished card remains, and then
+       the cover — whose goal line already says the goal is reached —
+       is shown. There is no daily cap, no due-date lockout and no
+       other way a session can be cut short. */
+    var next=fcPickNext(fcState.cur);
+    if(next<0){
+      fcSave();
+      fcShowCover();
+      return;
+    }
+    fcState.cur=next;
+    fcSave();
+    fcShowFront();
+  }
+  /* one delegated listener for the whole grade bar: the OK button is
+     rebuilt for every card (see fcPaintGradeBar), so no button in the
+     bar carries a listener of its own — a tap is matched to the grade
+     by the button it landed on */
+  fcGradeBar.addEventListener("click",function(e){
+    var b=e.target;
+    while(b&&b!==fcGradeBar&&b.tagName!=="BUTTON") b=b.parentNode;
+    if(!b||b===fcGradeBar) return;
+    if(b.id==="fc-gx") fcGrade("x");
+    else if(b.id==="fc-go") fcGrade("o");
+    else if(b.id==="fc-gt") fcGrade("t");
+  });
+
+  /* ---------- cover, settings and the door exit ---------- */
+  fcStartBtn.addEventListener("click",function(){
+    fcBuzz();
+    /* Continue studying never dead-ends. While any card is still
+       unfinished (boxes 1–4) the session serves those, exactly as
+       always. When EVERY card is in Know — the goal reached — the
+       same button starts a REVIEW PASS instead: the Know cards in
+       deck order, cycling until Exit, graded by the SAME bar as
+       normal studying — a Know card shows ✗ and the widened ✓
+       only, no OK (✗ drops a word back to A little and the normal
+       rules take over from there; ✓ leaves it in Know and moves
+       on to the next known word). */
+    var anyUnfinished=FC_DECK.some(function(c){ return fcState.groups[c.n]<5; });
+    if(anyUnfinished){
+      fcReview=false;
+    }else{
+      fcReview=true;
+      fcState.cur=0;
+      fcSave();
+    }
+    fcShowFront();
+  });
+  document.getElementById("fc-settings-btn").addEventListener("click",function(){
+    fcBuzz();
+    fcShowSettings();
+  });
+  document.getElementById("fc-settings-back").addEventListener("click",function(){
+    fcBuzz();
+    fcShowCover();
+  });
+  /* the open-door button at the top right of the cards: close the deck
+     and step back out to the cover page */
+  document.querySelectorAll("[data-fc-exit]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      fcBuzz();
+      fcStopAllAudio();
+      fcSave();
+      fcShowCover();
+    });
+  });
+  /* settings controls: paint them from the saved settings, then keep the
+     saved copy in step with every tap */
+  function fcPaintSettings(){
+    document.getElementById("fc-set-audio").setAttribute("aria-checked", fcSettings.audio?"true":"false");
+    document.getElementById("fc-set-vibration").setAttribute("aria-checked", fcSettings.vibration?"true":"false");
+    document.getElementById("fc-set-romaji").setAttribute("aria-checked", fcSettings.romaji?"true":"false");
+    var fb=document.getElementById("fc-set-finishby");
+    if(fb) fb.value=fcSettings.finishBy||"";
+    document.querySelectorAll("[data-setgroup]").forEach(function(group){
+      var key=group.getAttribute("data-setgroup"), val=String(fcSettings[key]);
+      group.querySelectorAll("button").forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-value")===val?"true":"false");
+      });
+    });
+    /* while the goal is in charge (finish date set, not passed, words
+       still to go) the new-words pace control steps aside: greyed,
+       its buttons disabled, and the note underneath showing. When
+       the goal stops being in charge this all lifts again. */
+    var goalOn=fcGoalInfo().active;
+    var paceRow=document.getElementById("fc-pace-row");
+    if(paceRow){
+      paceRow.classList.toggle("is-stepped-aside", goalOn);
+      paceRow.querySelectorAll("[data-setgroup] button").forEach(function(b){
+        b.disabled=goalOn;
+        if(goalOn) b.setAttribute("aria-disabled","true");
+        else b.removeAttribute("aria-disabled");
+      });
+    }
+    var paceNote=document.getElementById("fc-pace-goal-note");
+    if(paceNote) paceNote.classList.toggle("hidden", !goalOn);
+  }
+  function fcWireSwitch(id,key){
+    document.getElementById(id).addEventListener("click",function(){
+      fcSettings[key]=!fcSettings[key];
+      fcSaveSettings();
+      fcPaintSettings();
+      /* switching Audio off silences the deck straight away — even a
+         clip that is mid-play or mid-repeat stops there and then */
+      if(key==="audio"&&!fcSettings.audio) fcStopAllAudio();
+      fcBuzz();
+    });
+  }
+  fcWireSwitch("fc-set-audio","audio");
+  fcWireSwitch("fc-set-vibration","vibration");
+  fcWireSwitch("fc-set-romaji","romaji");
+  (function(){
+    var fb=document.getElementById("fc-set-finishby");
+    if(fb){
+      fb.addEventListener("change",function(){
+        fcSettings.finishBy=fb.value||"";
+        fcSaveSettings();
+        fcPaintSettings();
+        fcBuzz();
+      });
+      fb.addEventListener("input",function(){
+        fcSettings.finishBy=fb.value||"";
+        fcSaveSettings();
+        fcPaintSettings();
+      });
+    }
+    var clr=document.getElementById("fc-clear-finishby");
+    if(clr){
+      clr.addEventListener("click",function(){
+        fcSettings.finishBy="";
+        fcSaveSettings();
+        fcPaintSettings();
+        fcBuzz();
+      });
+    }
+  })();
+  document.querySelectorAll("[data-setgroup]").forEach(function(group){
+    var key=group.getAttribute("data-setgroup");
+    group.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){
+        var v=b.getAttribute("data-value");
+        fcSettings[key]=(key==="newAmount")?parseInt(v,10):v;
+        fcSaveSettings();
+        fcPaintSettings();
+        fcBuzz();
+      });
+    });
+  });
+  fcPaintSettings();
+
+  /* the stage is fixed to the ENTIRE viewport in CSS (inset:0, 100dvh) with
+     the site header hidden while this page is active — nothing offsets it;
+     this only clears any stale inline top so the CSS pin always wins */
+  function fcFitStage(){
+    fcStage.style.top="";
+  }
+  /* the band's way-back buttons get the same tap buzz as every other card button */
+  document.querySelectorAll(".fc-home-link").forEach(function(b){
+    b.addEventListener("click",fcBuzz);
+  });
+  window.addEventListener("resize",function(){ fcFitStage(); fcPlaceSpeaker(); });
+  window.addEventListener("load",fcFitStage);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fcFitStage);
+  new MutationObserver(function(){
+    fcFitStage();
+    if(document.body.getAttribute("data-current")==="flashcards"){
+      fcPreload();
+      /* the cover page always comes first when the deck is opened */
+      fcShowCover();
+    }
+  }).observe(document.body,{attributes:true,attributeFilter:["data-current"]});
+  if(document.body.getAttribute("data-current")==="flashcards") fcPreload();
+
+  /* reset study time: the small round button beside the time in every
+     top band — one tap zeroes the clock and saves straight away */
+  document.querySelectorAll("[data-fc-reset-time]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      fcBuzz();
+      fcState.secs=0;
+      fcSave();
+      fcRenderMins();
+    });
+  });
+  /* reset cards (Settings): two taps, so it is never hit by accident —
+     every word goes back to New, its study stats clear, and the
+     new-words count for this window starts again; settings and the
+     study clock are left untouched */
+  var fcResetCardsBtn=document.getElementById("fc-reset-cards-btn"), fcResetCardsTimer=null;
+  if(fcResetCardsBtn){
+    fcResetCardsBtn.addEventListener("click",function(){
+      fcBuzz();
+      if(fcResetCardsBtn.dataset.armed){
+        delete fcResetCardsBtn.dataset.armed;
+        fcResetCardsBtn.classList.remove("confirm");
+        clearTimeout(fcResetCardsTimer);
+        fcState.cur=0;
+        fcState.newWin={key:"",count:0};
+        /* hasStudied is deliberately NOT cleared here: a learner who
+           resets their cards is not a first-time user, so the cover
+           button keeps saying "Continue studying" */
+        FC_DECK.forEach(function(c){
+          fcState.groups[c.n]=1;
+          fcState.stats[c.n]={times:0,wrongs:0,last:null};
+        });
+        fcSave();
+        fcRenderGroups();
+        /* every card is back in New now, so the grade bar is repainted
+           for the reset state straight away — OK present for box 1,
+           ready to be decided fresh again on the next renders */
+        fcPaintGradeBar();
+        fcResetCardsBtn.textContent="Cards reset ✓";
+        fcResetCardsTimer=setTimeout(function(){ fcResetCardsBtn.textContent="Reset cards"; },2200);
+      }else{
+        fcResetCardsBtn.dataset.armed="1";
+        fcResetCardsBtn.textContent="Are you sure? Tap again to reset";
+        fcResetCardsBtn.classList.add("confirm");
+        fcResetCardsTimer=setTimeout(function(){
+          delete fcResetCardsBtn.dataset.armed;
+          fcResetCardsBtn.textContent="Reset cards";
+          fcResetCardsBtn.classList.remove("confirm");
+        },4000);
+      }
+    });
+  }
+
+  /* report a bug (Settings): the button opens a small message box.
+     On Send the report goes to Mei's email, meiteachesnihongo@gmail.com.
+     The box is a real Netlify form (name "bug-report" — the markup
+     above is in the static HTML, so Netlify detects it at deploy) and
+     on the Netlify site the report is posted by AJAX; on any other
+     host (the Muse preview, a local copy) there is no Netlify behind
+     it, so it falls back to the visitor's mail app with the same
+     address, the same subject and the report in the body. A short
+     context block — the deck, that it came from the Flashcards
+     Settings, the current card and its box when a study session is
+     under way, the date and time, and the browser — is appended here
+     at send time, under the learner's own words; it is not editable. */
+  var fcBugBtn=document.getElementById("fc-bug-btn"),
+      fcBugForm=document.getElementById("fc-bug-form"),
+      fcBugText=document.getElementById("fc-bug-text"),
+      fcBugSend=document.getElementById("fc-bug-send"),
+      fcBugCancel=document.getElementById("fc-bug-cancel"),
+      fcBugStatus=document.getElementById("fc-bug-status");
+  function fcBugContext(){
+    var lines=[
+      "—",
+      "Deck: Flashcards — Lesson 1 · People",
+      "From: Flashcards Settings"
+    ];
+    var studying=fcState.hasStudied||!fcFront.classList.contains("hidden")||!fcBack.classList.contains("hidden");
+    if(studying){
+      var c=fcCard();
+      lines.push("Current card: "+c.n+" of "+FC_DECK.length+" — "+c.word+" ("+c.romaji+" — "+c.meaning+"), box: "+FC_GROUP_LABELS[fcState.groups[c.n]-1]);
+    }
+    lines.push("When: "+new Date().toString());
+    lines.push("Browser: "+navigator.userAgent);
+    return lines.join("\n");
+  }
+  function fcBugShowStatus(msg,isErr){
+    fcBugStatus.textContent=msg;
+    fcBugStatus.classList.toggle("err",!!isErr);
+    fcBugStatus.classList.remove("hidden");
+  }
+  function fcBugClose(){
+    fcBugForm.classList.add("hidden");
+    fcBugBtn.setAttribute("aria-expanded","false");
+    fcBugStatus.classList.add("hidden");
+  }
+  if(fcBugBtn&&fcBugForm&&fcBugText&&fcBugSend){
+    fcBugBtn.addEventListener("click",function(){
+      fcBuzz();
+      var opening=fcBugForm.classList.contains("hidden");
+      fcBugForm.classList.toggle("hidden",!opening);
+      fcBugBtn.setAttribute("aria-expanded",opening?"true":"false");
+      if(opening){
+        fcBugStatus.classList.add("hidden");
+        try{ fcBugText.focus(); }catch(e){}
+      }
+    });
+    /* Send stays inactive until something is typed */
+    fcBugText.addEventListener("input",function(){
+      fcBugSend.disabled=!fcBugText.value.trim();
+    });
+    fcBugCancel.addEventListener("click",function(){
+      fcBuzz();
+      fcBugClose();
+    });
+    fcBugForm.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var msg=fcBugText.value.trim();
+      if(!msg) return;
+      fcBuzz();
+      var subject="Bug report — Mei Sensai Flashcards";
+      var body=msg+"\n\n"+fcBugContext();
+      function sent(){
+        fcBugShowStatus("Thank you — your report was sent.",false);
+        fcBugText.value="";
+        fcBugSend.disabled=true;
+        setTimeout(fcBugClose,2600);
+      }
+      function failed(){
+        /* the typed text stays put, so nothing the learner wrote is lost */
+        fcBugSend.disabled=false;
+        fcBugShowStatus("Sorry — your report could not be sent. Please try again.",true);
+      }
+      if(/(^|\.)netlify\.app$/.test(location.hostname)){
+        fcBugSend.disabled=true;
+        var data=new URLSearchParams();
+        data.append("form-name","bug-report");
+        data.append("subject",subject);
+        data.append("message",body);
+        data.append("bot-field","");
+        fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:data.toString()})
+          .then(function(r){ if(r.ok) sent(); else failed(); })
+          .catch(failed);
+      }else{
+        /* no Netlify behind this copy: hand the report to the mail
+           app, addressed to Mei with the subject set and the report
+           (plus its context) in the body, ready to send. Opening a
+           mail app is NOT a send, so this path never claims the
+           report was sent and never clears the text: the learner
+           still taps Send in their mail app, and closes this box
+           themselves when they're done */
+        window.location.href="mailto:meiteachesnihongo@gmail.com"
+          +"?subject="+encodeURIComponent(subject)
+          +"&body="+encodeURIComponent(body);
+        fcBugShowStatus("Your mail app should open with the report ready — tap Send there to deliver it.",false);
+      }
+    });
+  }
+
+  /* study minutes: the clock only moves while a card is actually on
+     screen — the front or the answer side. Time on the cover page or
+     in Settings does not count, and neither does a hidden tab */
+  function fcIsStudying(){
+    return !fcFront.classList.contains("hidden")||!fcBack.classList.contains("hidden");
+  }
+  setInterval(function(){
+    if(document.body.getAttribute("data-current")==="flashcards"&&document.visibilityState==="visible"&&fcIsStudying()){
+      fcState.secs++;
+      if(fcState.secs%15===0) fcSave();
+      fcRenderMins();
+    }
+  },1000);
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") fcSave(); });
+
+  fcRenderMins();
+  fcShowCover();
+  fcFitStage();
+})();
+</script>
+</body>
+</html>
