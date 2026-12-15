@@ -1,0 +1,128 @@
+name: Restructure site and course
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restructure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Move website to site and course to root
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -d assets
+          test -d course-x7k9
+          test ! -e site
+          mkdir site
+          git mv index.html site/index.html
+          git mv assets site/assets
+          for path in course-x7k9/*; do
+            git mv "$path" .
+          done
+          rmdir course-x7k9
+          test -f index.html
+          test -d assets
+          test -f site/index.html
+          test -d site/assets
+          test ! -e course-x7k9
+
+      - name: Correct readable Sensai spelling in website
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import string
+
+          path = Path("site/index.html")
+          text = path.read_text(encoding="utf-8")
+
+          # Replace only the readable word. Negative lookbehind/ahead keep
+          # URLs, handles, emails and identifiers intact, e.g. mei_sensai,
+          # mei-sensai, @sensai, /sensai, .sensai and sensai.com (dot+letter).
+          # A sentence-ending "Sensai." still matches: dot not followed by a letter.
+          pattern = re.compile(
+              r"(?<![A-Za-z0-9_@./~%+=&#?-])"
+              r"(Sensai|sensai|SENSAI)"
+              r"(?![A-Za-z0-9_@/~%+=&#-]|\.[A-Za-z])"
+          )
+          replacements = {"Sensai": "Sensei", "sensai": "sensei", "SENSAI": "SENSEI"}
+          new_text, count = pattern.subn(lambda m: replacements[m.group(1)], text)
+          print(f"Readable Sensai replacements: {count}")
+          assert count > 0, "No readable Sensai found to replace"
+          assert not pattern.search(new_text), "Readable Sensai still remains"
+          assert "Mei Sensei" in new_text, "Expected 'Mei Sensei' in site/index.html"
+
+          # Verify every remaining occurrence is in a protected context and
+          # that protected occurrences (URLs/handles/emails) are unchanged in number.
+          any_occurrence = re.compile(r"Sensai|sensai|SENSAI")
+          before_total = len(any_occurrence.findall(text))
+          remaining = list(any_occurrence.finditer(new_text))
+          print(f"Sensai occurrences before: {before_total}; protected remaining: {len(remaining)}")
+          assert len(remaining) == before_total - count
+          for token in ("mei_sensai", "mei-sensai"):
+              assert text.count(token) == new_text.count(token), f"Protected token changed: {token}"
+          before_chars = set(string.ascii_letters + string.digits + "_@./~%+=&#?-")
+          after_chars = set(string.ascii_letters + string.digits + "_@/~%+=&#-")
+          for match in remaining:
+              start, end = match.span()
+              before = new_text[start - 1] if start > 0 else ""
+              after = new_text[end] if end < len(new_text) else ""
+              after2 = new_text[end + 1] if end + 1 < len(new_text) else ""
+              protected = (
+                  before in before_chars
+                  or after in after_chars
+                  or (after == "." and after2.isalpha())
+              )
+              context = new_text[max(0, start - 40):end + 40].replace("\n", " ")
+              print(f"Protected remaining: ...{context}...")
+              assert protected, f"Unprotected Sensai remains: ...{context}..."
+
+          path.write_text(new_text, encoding="utf-8")
+          print("Spelling verification passed.")
+          PY
+
+      - name: Verify structure
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -d assets
+          test -f site/index.html
+          test -d site/assets
+          test ! -e course-x7k9
+          grep -qi "self-study Japanese course" index.html
+          grep -q "Mei Sensei" site/index.html
+          echo "Root:"
+          ls -la
+          echo "Site:"
+          ls -la site
+          echo "Remaining Sensai occurrences in site/index.html (protected contexts only):"
+          grep -n -i "sensai" site/index.html || true
+          git status --short
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Restructure: course at root, website at /site/, Sensei spelling"
+          git push origin HEAD:main
