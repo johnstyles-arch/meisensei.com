@@ -3,6 +3,9 @@ name: unpack
 on:
   workflow_dispatch:
   push:
+    paths:
+      - 'part-*'
+      - 'travelenglish.zip'
 
 permissions:
   contents: write
@@ -13,14 +16,53 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack site
+      - name: Unpack uploaded archive
         run: |
-          if [ ! -e part-aa ]; then echo "No parts to unpack"; exit 0; fi
-          cat part-* > site.zip
-          unzip -o site.zip
-          rm part-* site.zip
+          set -euo pipefail
+          changed=0
+          if [ -e part-aa ]; then
+            cat part-* > site.zip
+            unzip -o site.zip
+            rm part-* site.zip
+            changed=1
+          fi
+          if [ -e travelenglish.zip ]; then
+            python3 - <<'PY'
+          import pathlib, shutil, sys, zipfile
+          archive = pathlib.Path('travelenglish.zip')
+          staging = pathlib.Path('/tmp/travelenglish-extract')
+          if staging.exists():
+              shutil.rmtree(staging)
+          staging.mkdir(parents=True)
+          with zipfile.ZipFile(archive) as zf:
+              for info in zf.infolist():
+                  parts = pathlib.PurePosixPath(info.filename).parts
+                  mode = (info.external_attr >> 16) & 0o170000
+                  if info.filename.startswith(('/', '\\')) or '..' in parts or mode == 0o120000:
+                      sys.exit(f'Unsafe zip entry: {info.filename}')
+              zf.extractall(staging)
+          for junk in list(staging.rglob('__MACOSX')):
+              shutil.rmtree(junk, ignore_errors=True)
+          for junk in staging.rglob('.DS_Store'):
+              junk.unlink(missing_ok=True)
+          indexes = sorted(staging.rglob('index.html'), key=lambda p: (len(p.relative_to(staging).parts), str(p)))
+          if not indexes or len(indexes[0].relative_to(staging).parts) > 3:
+              entries = sorted(str(p.relative_to(staging)) for p in staging.rglob('*'))[:100]
+              sys.exit('No index.html near zip root. Entries: ' + ', '.join(entries))
+          source = indexes[0].parent
+          print(f'Publishing {source} to travelenglish/')
+          target = pathlib.Path('travelenglish')
+          if target.exists():
+              shutil.rmtree(target)
+          shutil.copytree(source, target, ignore=shutil.ignore_patterns('__MACOSX', '.DS_Store', 'travelenglish.zip'))
+          archive.unlink()
+          PY
+            changed=1
+          fi
+          if [ "$changed" -eq 0 ]; then echo "Nothing to unpack"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Unpack site"
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Unpack uploaded archive"
           git push
