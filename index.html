@@ -1751,8 +1751,8 @@ body.player-on #screen-lesson{padding-bottom:calc(var(--stackh, calc(var(--chrom
    class (the example's romaji line), with the Settings abc choice
    (Hold to peek / Tap to keep) governing the abc press. */
 .secbar2 .readpair{display:inline-flex; align-items:center; gap:2px; flex:none;}
-.secbar2 .readpair button{background:none; border:none; box-shadow:none; border-radius:0; color:rgba(27,42,74,.45); font-family:inherit; font-size:var(--fs-body); font-weight:400; line-height:1.2; padding:9px 7px; cursor:pointer; -webkit-tap-highlight-color:transparent;}
-.secbar2 .readpair button.on{color:var(--navy);}
+.secbar2 .readpair button{background:none; border:none; box-shadow:none; border-radius:0; color:rgba(255,255,255,.45); font-family:inherit; font-size:var(--fs-body); font-weight:400; line-height:1.2; padding:9px 7px; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+.secbar2 .readpair button.on{color:#fff;}
 .secbar2 .readpair button:active{opacity:.55;}
 .exline .er{display:none;}
 html.romaji-on .exline .er{display:block;}
@@ -1782,14 +1782,14 @@ html.romaji-on .meanline .topro{display:inline;}
 #screen-decksettings .readpair button{background:none; border:none; box-shadow:none; border-radius:0; color:rgba(27,42,74,.3); font-family:inherit; font-size:var(--fs-body); font-weight:400; line-height:1.25; padding:10px 8px; cursor:pointer; -webkit-tap-highlight-color:transparent;}
 #screen-decksettings .readpair button.on{color:var(--navy);}
 #screen-decksettings .readpair button:active{opacity:.45;}
-.secbar2{color:var(--navy); display:flex; align-items:center; height:36px; box-sizing:border-box; font-weight:400; font-size:15px; margin:10px 0 6px; flex:none;}
+.secbar2{background:var(--navy); color:#fff; display:flex; align-items:center; height:36px; box-sizing:border-box; font-weight:400; font-size:15px; padding:0 12px; margin:10px -16px 6px; width:calc(100% + 32px); flex:none;}
 /* the same plain-heading rule as .qbar (John, 2026-12-04): the
    word-card subsection rows (Example / Related / Forms / Pair)
    are plain text headings, not filled bars — their controls
    (kana/abc, speaker, Ask Mei) keep working on the plain row */
 .secbar2 .ttl{font-size:15px; font-weight:700;}
 .secbar2 .ttl{flex:1; text-align:left;}
-.secbar2 .spk{background:var(--navy); color:#fff; box-shadow:none; width:36px; height:36px; font-size:12px;}
+.secbar2 .spk{background:none; color:#fff; box-shadow:none; width:36px; height:36px; font-size:12px;}
 .secbar2 .spk svg{width:85%; height:85%;}
 .exline{text-align:left; width:100%;}
 .exline .ek{font-size:20px; font-weight:400;} .exline .ekn,.exline .er,.exline .ee{font-size:var(--fs-body); color:var(--gray);}
@@ -1805,7 +1805,7 @@ html.romaji-on .meanline .topro{display:inline;}
    bar's Ask Mei (.tbtn.ask): the app sans at 13.5px, weight 600, in
    the bar buttons' pale tone — never the Forms bar's own inherited
    size and weight, which read as a different font beside the pic */
-.secbar2 .askverb{flex:none; background:none; border:none; box-shadow:none; color:var(--navy); font-family:var(--sans); font-size:13.5px; font-weight:600; line-height:1.15; padding:9px 7px; cursor:pointer; -webkit-tap-highlight-color:transparent; display:inline-flex; align-items:center; gap:6px;}
+.secbar2 .askverb{flex:none; background:none; border:none; box-shadow:none; color:#B9C2D6; font-family:var(--sans); font-size:13.5px; font-weight:600; line-height:1.15; padding:9px 7px; cursor:pointer; -webkit-tap-highlight-color:transparent; display:inline-flex; align-items:center; gap:6px;}
 .secbar2 .askverb:active{opacity:.55;}
 /* the Lesson 46 verb cards' forms show open under the plain
    "Forms" bar, listed beneath it like every other card's
