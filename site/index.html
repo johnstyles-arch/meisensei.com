@@ -2724,7 +2724,7 @@ var VOCAB=[["私","わたし","watashi","I; me",0],["僕","ぼく","boku","I (ma
   }
 
   /* report a bug (Settings): the button opens a small message box.
-     On Send the report goes to Mei's email, meiteachesnihongo@gmail.com.
+     On Send the report goes to Mei's email, support@meisensei.com.
      The box is a real Netlify form (name "bug-report" — the markup
      above is in the static HTML, so Netlify detects it at deploy) and
      on the Netlify site the report is posted by AJAX; on any other
@@ -2821,7 +2821,7 @@ var VOCAB=[["私","わたし","watashi","I; me",0],["僕","ぼく","boku","I (ma
            report was sent and never clears the text: the learner
            still taps Send in their mail app, and closes this box
            themselves when they're done */
-        window.location.href="mailto:meiteachesnihongo@gmail.com"
+        window.location.href="mailto:support@meisensei.com"
           +"?subject="+encodeURIComponent(subject)
           +"&body="+encodeURIComponent(body);
         fcBugShowStatus("Your mail app should open with the report ready — tap Send there to deliver it.",false);
